@@ -22,7 +22,7 @@ export default function HeroSection() {
     setIsVisible(true);
     const interval = setInterval(() => {
       setCurrentRole((prev) => (prev + 1) % roles.length);
-    }, 1500);
+    }, 2800);
 
     return () => {
       clearInterval(interval);
@@ -34,19 +34,19 @@ export default function HeroSection() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
+        staggerChildren: 0.1,
+        delayChildren: 0.05
       }
     }
   };
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 16, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.6,
+        duration: 0.4,
         ease: "easeOut"
       }
     }
@@ -113,13 +113,9 @@ export default function HeroSection() {
               exit="exit"
               className="flex items-center space-x-4"
             >
-              <motion.div
-                className={roles[currentRole].color}
-                whileHover={{ scale: 1.1 }}
-                transition={{ duration: 0.2 }}
-              >
+              <div className={roles[currentRole].color}>
                 {React.createElement(roles[currentRole].icon, { size: 24, className: "md:w-8 md:h-8" })}
-              </motion.div>
+              </div>
               <span className={`text-lg sm:text-xl md:text-3xl lg:text-4xl font-semibold ${roles[currentRole].color}`}>
                 {roles[currentRole].text}
               </span>
@@ -140,27 +136,23 @@ export default function HeroSection() {
           variants={itemVariants}
           className="flex justify-center gap-3 sm:gap-4 flex-wrap"
         >
-          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-            <Link
-              href="/projects"
-              className={`flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-semibold text-base sm:text-lg ${isDark
-                ? 'bg-white text-black hover:bg-gray-200'
-                : 'bg-black text-white hover:bg-gray-800'
-                } transition-colors duration-300`}
-            >
-              <Folder size={20} />
-              <span>View Projects</span>
-              <ArrowRight size={20} />
-            </Link>
-          </motion.div>
+          <Link
+            href="/projects"
+            className={`flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-semibold text-base sm:text-lg ${isDark
+              ? 'bg-white text-black hover:bg-gray-200'
+              : 'bg-black text-white hover:bg-gray-800'
+              } transition-colors duration-200`}
+          >
+            <Folder size={20} />
+            <span>View Projects</span>
+            <ArrowRight size={20} />
+          </Link>
 
-          <motion.button
+          <button
             className={`flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-base sm:text-lg border-2 cursor-pointer ${isDark
-              ? 'border-gray-400 text-gray-200 hover:bg-gray-700'
+              ? 'border-gray-400 text-gray-200 hover:bg-gray-800'
               : 'border-gray-500 text-gray-800 hover:bg-gray-100'
-              } transition-all duration-300`}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+              } transition-colors duration-200`}
             onClick={() => {
               const aboutSection = document.getElementById("about-section");
               aboutSection?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -169,7 +161,7 @@ export default function HeroSection() {
             <User size={22} />
             About Me
             <ChevronDown size={20} />
-          </motion.button>
+          </button>
         </motion.div>
 
       </motion.div>

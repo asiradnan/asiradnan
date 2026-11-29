@@ -80,21 +80,20 @@ export default function ResumePage() {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.3
+                staggerChildren: 0.08,
+                delayChildren: 0.05
             }
         }
     };
 
     const itemVariants = {
-        hidden: { y: 50, opacity: 0 },
+        hidden: { y: 16, opacity: 0 },
         visible: {
             y: 0,
             opacity: 1,
             transition: {
-                type: "spring",
-                stiffness: 100,
-                damping: 12
+                duration: 0.35,
+                ease: "easeOut"
             }
         }
     };
@@ -200,17 +199,13 @@ export default function ResumePage() {
                         variants={itemVariants}
                         className="space-y-3 md:space-y-4 mb-12 md:mb-16"
                     >
-                        {resumeOptions.map((resume, index) => (
-                            <motion.div
+                        {resumeOptions.map((resume) => (
+                            <div
                                 key={resume.name}
-                                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 md:p-6 rounded-lg border ${isDark
+                                className={`flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 md:p-6 rounded-lg border backdrop-blur-sm ${isDark
                                     ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600'
                                     : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300'
-                                    } transition-colors transition-shadow duration-300 group space-y-4 sm:space-y-0`}
-                                initial={{ opacity: 0, x: -50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.3 + (index * 0.1) }}
-                                whileHover={{ scale: 1.01, x: 2 }}
+                                    } transition-colors duration-200 space-y-4 sm:space-y-0`}
                             >
                                 <div className="flex items-center space-x-3 md:space-x-4">
                                     <div className={`p-2 md:p-3 rounded-lg ${isDark ? 'bg-gray-700' : 'bg-gray-200'}`}>
@@ -231,33 +226,29 @@ export default function ResumePage() {
                                 </div>
 
                                 <div className="flex gap-2 md:gap-3 w-full sm:w-auto">
-                                    <motion.button
+                                    <button
                                         onClick={() => handlePreview(resume)}
-                                        className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 md:px-4 py-2 rounded-lg border text-sm md:text-base ${isDark
+                                        className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 md:px-4 py-2 rounded-lg border text-sm md:text-base cursor-pointer ${isDark
                                             ? 'border-gray-600 text-gray-300 hover:bg-gray-700'
                                             : 'border-gray-300 text-gray-700 hover:bg-gray-100'
-                                            } transition-colors duration-300`}
-                                        whileHover={{ scale: 1.02 }}
-                                        whileTap={{ scale: 0.98 }}
+                                            } transition-colors duration-200`}
                                     >
                                         <Eye size={14} className="md:w-4 md:h-4" />
                                         Preview
-                                    </motion.button>
+                                    </button>
 
-                                    <motion.button
+                                    <button
                                         onClick={() => handleDownload(resume)}
-                                        className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 md:px-4 py-2 rounded-lg text-sm md:text-base ${isDark
+                                        className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 md:px-4 py-2 rounded-lg text-sm md:text-base cursor-pointer ${isDark
                                             ? 'bg-white text-black hover:bg-gray-200'
                                             : 'bg-black text-white hover:bg-gray-800'
-                                            } transition-colors duration-300`}
-                                        whileHover={{ scale: 1.02 }}
-                                        whileTap={{ scale: 0.98 }}
+                                            } transition-colors duration-200`}
                                     >
                                         <Download size={14} className="md:w-4 md:h-4" />
                                         Download
-                                    </motion.button>
+                                    </button>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </motion.div>
 
@@ -267,29 +258,25 @@ export default function ResumePage() {
                         className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16"
                     >
                         {/* Left column - Social Links */}
-                        <motion.div className="flex flex-col space-y-3 md:space-y-4 items-start justify-center">
+                        <div className="flex flex-col space-y-3 md:space-y-4 items-start justify-center">
                             <h3 className={`text-xl md:text-2xl font-bold mb-2 md:mb-4 ${isDark ? 'text-white' : 'text-black'}`}>
                                 Connect With Me
                             </h3>
 
-                            {socialLinks.map((social, index) => (
-                                <motion.div
+                            {socialLinks.map((social) => (
+                                <div
                                     key={social.name}
-                                    className={`flex items-center space-x-3 w-full max-w-sm px-3 md:px-4 py-3 rounded-lg border ${isDark
-                                        ? 'border-gray-600 text-gray-300 hover:border-gray-400 bg-gray-800/30'
-                                        : 'border-gray-300 text-gray-700 hover:border-gray-500 bg-white/30'
-                                        } cursor-pointer group transition-colors duration-300`}
-                                    initial={{ opacity: 0, x: -50 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.5 + (index * 0.1) }}
-                                    whileHover={{ scale: 1.02, x: 5 }}
+                                    className={`flex items-center space-x-3 w-full max-w-sm px-3 md:px-4 py-3 rounded-lg border backdrop-blur-sm ${isDark
+                                        ? 'border-gray-700/70 text-gray-300 hover:border-gray-500 hover:bg-gray-800/50 bg-gray-800/30'
+                                        : 'border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-white bg-white/50'
+                                        } cursor-pointer transition-colors duration-200`}
                                     onClick={() => {
                                         if (social.name === "Email") window.location.href = social.link;
                                         else window.open(social.link, '_blank', 'noopener,noreferrer');
                                     }}
                                 >
                                     <div className={`p-2 rounded-full ${isDark ? 'bg-gray-700' : 'bg-gray-200'}`}>
-                                        <social.icon size={20} className={`md:w-6 md:h-6 group-hover:${isDark ? 'text-white' : 'text-black'}`} />
+                                        <social.icon size={20} className="md:w-6 md:h-6" />
                                     </div>
                                     <div className="flex-grow min-w-0">
                                         <div className="text-sm font-semibold">{social.name}</div>
@@ -310,17 +297,12 @@ export default function ResumePage() {
                                             <Copy size={16} className="md:w-5 md:h-5 opacity-60 hover:opacity-100" />
                                         )}
                                     </div>
-                                </motion.div>
+                                </div>
                             ))}
-                        </motion.div>
+                        </div>
 
                         {/* Right column - Contact Form */}
-                        <motion.div
-                            className="flex flex-col justify-center"
-                            initial={{ opacity: 0, x: 50 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.7 }}
-                        >
+                        <div className="flex flex-col justify-center">
                             <h3 className={`text-xl md:text-2xl font-bold mb-2 md:mb-4 ${isDark ? 'text-white' : 'text-black'}`}>
                                 Send Me a Message
                             </h3>
@@ -383,15 +365,13 @@ export default function ResumePage() {
                                         disabled={isSubmitting}
                                     />
                                 </div>
-                                <motion.button
+                                <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className={`w-full flex items-center justify-center gap-2 py-2 md:py-3 rounded-lg font-medium shadow-sm text-sm md:text-base ${isDark
+                                    className={`w-full flex items-center justify-center gap-2 py-2 md:py-3 rounded-lg font-medium shadow-sm text-sm md:text-base cursor-pointer ${isDark
                                         ? 'bg-white text-black hover:bg-gray-200 disabled:bg-gray-400 disabled:text-gray-700'
                                         : 'bg-black text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:text-gray-600'
-                                        } transition-colors duration-300 disabled:cursor-not-allowed`}
-                                    whileHover={!isSubmitting ? { scale: 1.02 } : {}}
-                                    whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+                                        } transition-colors duration-200 disabled:cursor-not-allowed`}
                                 >
                                     {isSubmitting ? (
                                         <>
@@ -408,9 +388,9 @@ export default function ResumePage() {
                                             Send Message
                                         </>
                                     )}
-                                </motion.button>
+                                </button>
                             </form>
-                        </motion.div>
+                        </div>
                     </motion.div>
 
                 </motion.div>

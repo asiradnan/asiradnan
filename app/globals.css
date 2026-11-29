@@ -57,22 +57,6 @@ html.light:not([data-hydrated="true"]) .border-white {
   border-color: #000000 !important;
 }
 
-@keyframes dot-grid-drift {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 60px 60px;
-  }
-}
-
-.animated-dot-grid {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: dot-grid-drift 20s linear infinite;
-    will-change: transform;
-  }
-}
-
 html {
   overflow-y: scroll;
   background: var(--background);

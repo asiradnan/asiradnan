@@ -114,10 +114,10 @@ const ProjectsPage = () => {
               <button
                 key={category}
                 onClick={() => handleCategorySelect(category)}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer transition-all duration-200 ${isSelected
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${isSelected
                     ? isDark
-                      ? 'bg-white text-black shadow-lg scale-105'
-                      : 'bg-gray-900 text-white shadow-lg scale-105'
+                      ? 'bg-white text-black shadow-lg'
+                      : 'bg-gray-900 text-white shadow-lg'
                     : isDark
                       ? 'bg-gray-900 text-gray-400 hover:bg-gray-800 hover:text-white'
                       : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
@@ -137,19 +137,23 @@ const ProjectsPage = () => {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectsData.map((project, index) => {
-            const visible = selectedCategory === 'All' || project.category === selectedCategory;
+        <motion.div
+          key={selectedCategory}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          {filteredProjects.map((project, index) => {
             const isLcpCandidate = index === 0;
             return (
               <Link
                 href={`/projects/${project.id}`}
                 key={project.id}
                 id={`project-${project.id}`}
-                hidden={!visible}
-                className={`group flex flex-col rounded-2xl border overflow-hidden cursor-pointer transition-all duration-300 ${isDark
-                    ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10'
-                    : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/50'
+                className={`group flex flex-col rounded-2xl border backdrop-blur-sm overflow-hidden cursor-pointer transition-colors duration-200 ${isDark
+                    ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600'
+                    : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300'
                   }`}
               >
                 <div className={`relative aspect-video w-full overflow-hidden border-b ${isDark ? 'bg-gray-900 border-gray-800' : 'bg-gray-50 border-gray-200'}`}>
@@ -194,7 +198,7 @@ const ProjectsPage = () => {
               </Link>
             );
           })}
-        </div>
+        </motion.div>
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-20">

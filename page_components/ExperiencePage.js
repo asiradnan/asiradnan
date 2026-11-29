@@ -117,19 +117,20 @@ export default function ExperiencePage() {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.1
+                staggerChildren: 0.1,
+                delayChildren: 0.05
             }
         }
     };
 
     const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
+        hidden: { y: 16, opacity: 0 },
         visible: {
             y: 0,
             opacity: 1,
             transition: {
-                duration: 0.5
+                duration: 0.35,
+                ease: "easeOut"
             }
         }
     };
@@ -170,7 +171,6 @@ export default function ExperiencePage() {
                                 ? 'bg-gray-800/50 border-gray-600 text-white'
                                 : 'bg-white/50 border-gray-300 text-gray-900'
                                 } backdrop-blur-sm`}
-                            whileHover={{ scale: 1.02 }}
                         >
                             <Clock size={18} className={isDark ? 'text-blue-400' : 'text-blue-600'} />
                             <span className="font-semibold text-xs sm:text-sm md:text-base">

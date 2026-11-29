@@ -343,15 +343,14 @@ const SkillsPage = () => {
             return (
               <motion.div
                 key={category}
-                className={`rounded-2xl border p-4 transition-colors transition-shadow duration-200 flex flex-col backdrop-blur-sm ${
+                className={`rounded-2xl border p-4 transition-colors duration-200 flex flex-col backdrop-blur-sm ${
                   isDark
                     ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600'
                     : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300'
                 }`}
-                whileHover={{ scale: 1.01 }}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + (categoryIndex * 0.1), duration: 0.5 }}
+                transition={{ delay: 0.1 + (categoryIndex * 0.05), duration: 0.35, ease: 'easeOut' }}
               >
                 {/* Category Header */}
                 <div className="flex items-center gap-2.5 mb-3">

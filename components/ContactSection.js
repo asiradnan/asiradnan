@@ -82,19 +82,19 @@ export default function ContactSection() {
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.1
+                staggerChildren: 0.1,
+                delayChildren: 0.05
             }
         }
     };
 
     const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
+        hidden: { y: 16, opacity: 0 },
         visible: {
             y: 0,
             opacity: 1,
             transition: {
-                duration: 0.6,
+                duration: 0.35,
                 ease: "easeOut"
             }
         }
@@ -155,7 +155,7 @@ export default function ContactSection() {
 
             // Reset form
             setEmailInput('');
-            setMessageInput('Hello Asir, \nI -');
+            setMessageInput('');
 
             // Show success message
             setTimeout(() => setSubmitStatus(''), 5000);
@@ -172,7 +172,7 @@ export default function ContactSection() {
     const scrollToTop = () => {
         window.scrollTo({
             top: 0,
-            behavior: 'auto'
+            behavior: 'smooth'
         });
     };
 
@@ -234,30 +234,25 @@ export default function ContactSection() {
                     className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16"
                 >
                     {/* Left column - Social Links (Stacked) */}
-                    <motion.div className="flex flex-col space-y-4 items-start justify-center">
+                    <div className="flex flex-col space-y-4 items-start justify-center">
                         <h3 className={`text-2xl font-bold mb-4 ${isDark ? 'text-white' : 'text-black'}`}>
                             Connect With Me
                         </h3>
 
-                        {socialLinks.map((social, index) => (
-                            <motion.div
+                        {socialLinks.map((social) => (
+                            <div
                                 key={social.name}
-                                className={`flex items-center space-x-3 w-full max-w-sm px-4 py-3 rounded-lg border ${isDark
-                                    ? 'border-gray-600 text-gray-300 hover:border-gray-400 bg-gray-800/30'
-                                    : 'border-gray-300 text-gray-700 hover:border-gray-500 bg-white/30'
-                                    } cursor-pointer group transition-colors duration-300`}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                                transition={{ delay: 0.3 + (index * 0.1) }}
-                                whileHover={{ scale: 1.02 }}
+                                className={`flex items-center space-x-3 w-full max-w-sm px-4 py-3 rounded-lg border backdrop-blur-sm ${isDark
+                                    ? 'border-gray-700/70 text-gray-300 hover:border-gray-500 hover:bg-gray-800/50 bg-gray-800/30'
+                                    : 'border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-white bg-white/50'
+                                    } cursor-pointer transition-colors duration-200`}
                                 onClick={() => {
                                     if (social.name === "Email") window.location.href = social.link;
                                     else window.open(social.link, '_blank', 'noopener,noreferrer');
                                 }}
                             >
-                                <div className={`p-2 rounded-full ${isDark ? 'bg-gray-700' : 'bg-gray-200'
-                                    }`}>
-                                    <social.icon size={24} className={`group-hover:${isDark ? 'text-white' : 'text-black'}`} />
+                                <div className={`p-2 rounded-full ${isDark ? 'bg-gray-700' : 'bg-gray-200'}`}>
+                                    <social.icon size={24} />
                                 </div>
                                 <div className="flex-grow">
                                     <div className="text-sm font-semibold">{social.name}</div>
@@ -278,17 +273,12 @@ export default function ContactSection() {
                                         <Copy size={18} className="opacity-60 hover:opacity-100" />
                                     )}
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
-                    </motion.div>
+                    </div>
 
                     {/* Right column - Contact Form */}
-                    <motion.div
-                        className="flex flex-col justify-center"
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-                        transition={{ delay: 0.4 }}
-                    >
+                    <div className="flex flex-col justify-center">
                         <h3 className={`text-2xl font-bold mb-4 ${isDark ? 'text-white' : 'text-black'}`}>
                             Send Me a Message
                         </h3>
@@ -348,15 +338,13 @@ export default function ContactSection() {
                                     disabled={isSubmitting}
                                 />
                             </div>
-                            <motion.button
+                            <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className={`w-full flex items-center justify-center gap-2 py-3 rounded-lg font-medium shadow-sm ${isDark
+                                className={`w-full flex items-center justify-center gap-2 py-3 rounded-lg font-medium shadow-sm cursor-pointer ${isDark
                                     ? 'bg-white text-black hover:bg-gray-200 disabled:bg-gray-400 disabled:text-gray-700'
                                     : 'bg-black text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:text-gray-600'
-                                    } transition-colors duration-300 disabled:cursor-not-allowed`}
-                                whileHover={!isSubmitting ? { scale: 1.02 } : {}}
-                                whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+                                    } transition-colors duration-200 disabled:cursor-not-allowed`}
                             >
                                 {isSubmitting ? (
                                     <>
@@ -373,9 +361,9 @@ export default function ContactSection() {
                                         Send Message
                                     </>
                                 )}
-                            </motion.button>
+                            </button>
                         </form>
-                    </motion.div>
+                    </div>
                 </motion.div>
 
             </motion.div>

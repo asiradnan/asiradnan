@@ -148,10 +148,10 @@ const AchievementsPage = () => {
                                         {competitive.map((platform) => (
                                             <div
                                                 key={platform.id}
-                                                className={`p-6 rounded-2xl border ${isDark
+                                                className={`p-6 rounded-2xl border backdrop-blur-sm ${isDark
                                                     ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600'
                                                     : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300'
-                                                    } hover:scale-[1.02] transition-colors transition-transform duration-200`}
+                                                    } transition-colors duration-200`}
                                             >
                                                 {/* Platform Logo/Icon */}
                                                 <div className="flex items-center gap-3 mb-4">
@@ -243,10 +243,10 @@ const AchievementsPage = () => {
                                         {certificates.map((certificate) => (
                                             <div
                                                 key={certificate.id}
-                                                className={`p-4 rounded-xl border ${isDark
+                                                className={`p-4 rounded-xl border backdrop-blur-sm ${isDark
                                                     ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600'
                                                     : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300'
-                                                    } hover:scale-[1.01] transition-colors transition-transform duration-200`}
+                                                    } transition-colors duration-200`}
                                             >
                                                 {/* Certificate Image */}
                                                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden mb-3 bg-gradient-to-br from-gray-100 to-gray-200">
