@@ -50,7 +50,7 @@ export const projectsData = [
   // },
   {
     id: 2,
-    name: "Asir Tasks (web)",
+    name: "Asir Tasks (Web)",
     shortDescription: "Asir Tasks is a comprehensive task management system. This is the web version of it.",
     fullDescription:
       `
@@ -70,6 +70,19 @@ export const projectsData = [
     category: "Full Stack",
     motivation: "Why can't I have my own Google Tasks?",
     result: "Built a Google Tasks alternative."
+  },
+  {
+    id: 16,
+    name: "Asir Tasks (Android)",
+    shortDescription: "An offline-first Android task management client built with Kotlin and Jetpack Compose.",
+    fullDescription: "The Android client for Asir Tasks, built with Kotlin and Jetpack Compose. Manage tasks offline with a local Room database, and sync in the background with the shared Django backend whenever you're online. Features include alarm-based reminders, secure authentication, and dark mode.",
+    skills: ["Android", "Kotlin", "Jetpack Compose", "Room Database", "WorkManager"],
+    githubLink: "https://github.com/asiradnan/tasks-android/",
+    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
+    image: "/projects/asirtasks-android.webp",
+    status: "Completed",
+    duration: "3 months",
+    category: "Android"
   },
   // {
   //   id: 2,
@@ -115,6 +128,20 @@ export const projectsData = [
     result: "Built a reliable URL shortener with comprehensive analytics dashboard and fast redirect performance."
   },
   {
+    id: 8,
+    name: "Periodic Table (Android)",
+    shortDescription: "Modern Android app for the periodic table with 118 elements, multi-language, and dark/light themes.",
+    fullDescription: "An Android app built with Jetpack Compose featuring a list of 118 elements, each with detailed information. Supports light/dark themes, Bangla/English language selection, and search in both languages. Clean MVVM architecture and smooth Compose UI.",
+    skills: ["Kotlin", "Jetpack Compose", "Android", "MVVM", "Git"],
+    // technologies: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "MVVM"],
+    githubLink: "https://github.com/asiradnan/Periodic-Table",
+    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.periodictable",
+    image: "/projects/periodic_table_android.webp",
+    status: "Completed",
+    duration: "2 months",
+    category: "Android"
+  },
+  {
     id: 4,
     name: "CopyPasta",
     shortDescription: "Quickly transfer text or files between devices with a simple key—no logins, no installs.",
@@ -154,34 +181,6 @@ export const projectsData = [
   //   result: "Successfully deployed a full-featured management system handling complaints, billing, and community engagement."
   // },
   {
-    id: 7,
-    name: "QR Code",
-    shortDescription: "Make customized qr code from any text or link!",
-    fullDescription: "Tool to create customized QR Code from any text or link. It supports custom sizes that helps when printing.",
-    skills: ["Python", "Django", "HTML", "CSS", "JavaScript", "Nginx", "Git"],
-    // technologies: ["Django", "HTML", "CSS", "JavaScript", "Nginx"],
-    githubLink: "https://github.com/asiradnan/qrcode",
-    liveLink: "https://qr.asiradnan.com/",
-    image: "/projects/qr.webp",
-    status: "Completed",
-    duration: "1 month",
-    category: "Full Stack"
-  },
-  {
-    id: 8,
-    name: "Periodic Table (Android)",
-    shortDescription: "Modern Android app for the periodic table with 118 elements, multi-language, and dark/light themes.",
-    fullDescription: "An Android app built with Jetpack Compose featuring a list of 118 elements, each with detailed information. Supports light/dark themes, Bangla/English language selection, and search in both languages. Clean MVVM architecture and smooth Compose UI.",
-    skills: ["Kotlin", "Jetpack Compose", "Android", "MVVM", "Git"],
-    // technologies: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "MVVM"],
-    githubLink: "https://github.com/asiradnan/Periodic-Table",
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.periodictable",
-    image: "/projects/periodic_table_android.webp",
-    status: "Completed",
-    duration: "2 months",
-    category: "Android"
-  },
-  {
     id: 9,
     name: "Send Wish",
     shortDescription: "Send wishes to whoever you want without revealing your identity!",
@@ -209,6 +208,20 @@ export const projectsData = [
     category: "Android"
   },
   {
+    id: 7,
+    name: "QR Code",
+    shortDescription: "Make customized qr code from any text or link!",
+    fullDescription: "Tool to create customized QR Code from any text or link. It supports custom sizes that helps when printing.",
+    skills: ["Python", "Django", "HTML", "CSS", "JavaScript", "Nginx", "Git"],
+    // technologies: ["Django", "HTML", "CSS", "JavaScript", "Nginx"],
+    githubLink: "https://github.com/asiradnan/qrcode",
+    liveLink: "https://qr.asiradnan.com/",
+    image: "/projects/qr.webp",
+    status: "Completed",
+    duration: "1 month",
+    category: "Full Stack"
+  },
+  {
     id: 11,
     name: "Tic Tac Toe",
     shortDescription: "A game where you can play against your friend or an AI.",
@@ -219,7 +232,7 @@ export const projectsData = [
     image: "/projects/tictactoe.webp",
     status: "Completed",
     duration: "1 week",
-    category: "Front End"
+    category: "Mini Projects"
   },
   // {
   //   id: 13,
@@ -232,7 +245,7 @@ export const projectsData = [
   //   image: "/projects/youtube_clone.webp",
   //   status: "Completed",
   //   duration: "2 weeks",
-  //   category: "Front End"
+  //   category: "Mini Projects"
   // },
   {
     id: 14,
@@ -245,8 +258,8 @@ export const projectsData = [
     image: "/projects/calculator.webp",
     status: "Completed",
     duration: "1 week",
-    category: "Front End"
-  },
+    category: "Mini Projects"
+  }
   // {
   //   id: 15,
   //   name: "Quiz",
@@ -258,21 +271,8 @@ export const projectsData = [
   //   image: "/projects/quiz.webp",
   //   status: "Completed",
   //   duration: "1 week",
-  //   category: "Front End"
-  // },
-  {
-    id: 16,
-    name: "Asir Tasks",
-    shortDescription: "An offline-first Android task management client built with Kotlin and Jetpack Compose.",
-    fullDescription: "The Android client for Asir Tasks, built with Kotlin and Jetpack Compose. Manage tasks offline with a local Room database, and sync in the background with the shared Django backend whenever you're online. Features include alarm-based reminders, secure authentication, and dark mode.",
-    skills: ["Android", "Kotlin", "Jetpack Compose", "Room Database", "WorkManager"],
-    githubLink: "https://github.com/asiradnan/tasks-android/",
-    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
-    image: "/projects/asirtasks-android.webp",
-    status: "Completed",
-    duration: "3 months",
-    category: "Android"
-  }
+  //   category: "Mini Projects"
+  // }
 ];
 
 

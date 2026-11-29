@@ -3,18 +3,28 @@ import React, { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Code2, Database, Monitor, ExternalLink, Github, Calendar, X,
-  Play, Lightbulb, Trophy, LayoutGrid, Layers, Smartphone, ChevronRight, ArrowUp
+  Code2, Database, Monitor, Github, ExternalLink, Sparkles,
+  LayoutGrid, Layers, Smartphone, ChevronRight, ArrowUp
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/components/ThemeContext';
 import { projectsData } from '@/data/projectsData';
+
+const PlayStoreIcon = ({ className = "" }) => (
+  <svg className={className} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z" fill="#4285F4" />
+    <path d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z" fill="#34A853" />
+    <path d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" fill="#EA4335" />
+    <path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z" fill="#FBBC04" />
+  </svg>
+);
 
 const getCategoryIcon = (category) => {
   switch (category) {
     case 'All': return LayoutGrid;
     case 'Full Stack': return Layers;
     case 'Android': return Smartphone;
+    case 'Mini Projects': return Sparkles;
     case 'Front End': return Monitor;
     case 'Backend': return Database;
     default: return Code2;
@@ -95,12 +105,17 @@ const ProjectsPage = () => {
         <ArrowUp size={24} />
       </motion.button>
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+        >
           <h1 className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 md:mb-4 mt-4 md:mt-6 lg:mt-8 leading-tight ${isDark ? 'text-white' : 'text-gray-900'}`}>Projects</h1>
           <p className={`text-base sm:text-lg md:text-xl ${isDark ? 'text-gray-300' : 'text-gray-700'} px-4 sm:px-6 md:px-10 lg:px-12 max-w-4xl mx-auto leading-relaxed tracking-wide font-medium`}>
             A showcase of my work, passion projects, and technical achievements.
           </p>
-        </div>
+        </motion.div>
 
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {categories.map((category) => {
@@ -146,17 +161,26 @@ const ProjectsPage = () => {
         >
           {filteredProjects.map((project, index) => {
             const isLcpCandidate = index === 0;
+            const visibleSkills = project.skills ? project.skills.slice(0, 4) : [];
+            const extraSkillsCount = project.skills ? Math.max(0, project.skills.length - 4) : 0;
+
             return (
-              <Link
-                href={`/projects/${project.id}`}
+              <div
                 key={project.id}
                 id={`project-${project.id}`}
-                className={`group flex flex-col rounded-2xl border backdrop-blur-sm overflow-hidden cursor-pointer transition-colors duration-200 ${isDark
-                    ? 'bg-gray-800/30 border-gray-700/50 hover:bg-gray-800/50 hover:border-gray-600'
-                    : 'bg-white/50 border-gray-200/50 hover:bg-white hover:border-gray-300'
-                  }`}
+                className={`group flex flex-col rounded-2xl border overflow-hidden transition-colors duration-200 ${
+                  isDark
+                    ? 'bg-gray-900/40 border-gray-800 hover:border-gray-700 hover:bg-gray-900/70'
+                    : 'bg-white border-gray-200 hover:border-gray-300 shadow-xs'
+                }`}
               >
-                <div className={`relative aspect-video w-full overflow-hidden border-b ${isDark ? 'bg-gray-900 border-gray-800' : 'bg-gray-50 border-gray-200'}`}>
+                {/* 1. Edge-to-Edge Thumbnail */}
+                <Link
+                  href={`/projects/${project.id}`}
+                  className={`relative aspect-video w-full overflow-hidden border-b block ${
+                    isDark ? 'bg-gray-950 border-gray-800/80' : 'bg-gray-50 border-gray-100'
+                  }`}
+                >
                   {project.image ? (
                     <Image
                       src={project.image}
@@ -173,29 +197,119 @@ const ProjectsPage = () => {
                       <Code2 size={48} className="text-gray-400" />
                     </div>
                   )}
-                  <div className="absolute top-4 right-4">
-                    <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-black/75 text-white backdrop-blur-md">
-                      {project.category}
-                    </span>
-                  </div>
-                </div>
+                </Link>
 
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className={`text-xl font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.name}</h3>
-                  <p className={`text-sm leading-relaxed mb-6 flex-grow ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                {/* Card Body */}
+                <div className="p-5 sm:p-6 flex flex-col flex-grow">
+                  {/* 2. Skills Eyebrow */}
+                  {visibleSkills.length > 0 && (
+                    <div
+                      className="mb-1.5 text-xs truncate text-gray-500"
+                      title={project.skills.join(', ')}
+                    >
+                      {visibleSkills.map((skill, idx) => (
+                        <React.Fragment key={skill}>
+                          <span className={isDark ? 'text-gray-400' : 'text-gray-500'}>{skill}</span>
+                          {idx < visibleSkills.length - 1 && (
+                            <span className="mx-1.5 opacity-50">·</span>
+                          )}
+                        </React.Fragment>
+                      ))}
+                      {extraSkillsCount > 0 && (
+                        <span className="ml-1.5 opacity-75">+{extraSkillsCount}</span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 3. Project Name */}
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className={`text-xl font-bold leading-snug mb-2.5 transition-colors block ${
+                      isDark ? 'text-white hover:text-gray-300' : 'text-gray-900 hover:text-gray-600'
+                    }`}
+                  >
+                    {project.name}
+                  </Link>
+
+                  {/* 4. Description */}
+                  <p
+                    className={`text-sm leading-relaxed line-clamp-2 mb-5 flex-grow ${
+                      isDark ? 'text-gray-400' : 'text-gray-600'
+                    }`}
+                  >
                     {project.shortDescription}
                   </p>
-                  <div className={`flex items-center justify-between pt-4 mt-auto border-t ${isDark ? 'border-gray-800' : 'border-gray-100'}`}>
-                    <span className={`flex items-center gap-1.5 text-xs font-semibold ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
-                      <Calendar size={14} />
-                      {project.duration}
-                    </span>
-                    <span className="text-sm font-semibold flex items-center gap-1 text-blue-500 group-hover:text-blue-400 transition-colors">
-                      View Details <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </span>
+
+                  {/* 5. Action Links Footer */}
+                  <div
+                    className={`flex items-center justify-between pt-3.5 mt-auto border-t ${
+                      isDark ? 'border-gray-800/80' : 'border-gray-100'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      {project.playStoreLink && (
+                        <a
+                          href={project.playStoreLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+                            isDark
+                              ? 'text-gray-300 hover:text-white'
+                              : 'text-gray-700 hover:text-black'
+                          }`}
+                        >
+                          <PlayStoreIcon className="w-3.5 h-3.5" />
+                          <span>Play Store</span>
+                        </a>
+                      )}
+                      {project.liveLink && (
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+                            isDark
+                              ? 'text-gray-300 hover:text-white'
+                              : 'text-gray-700 hover:text-black'
+                          }`}
+                        >
+                          <ExternalLink size={13} />
+                          <span>Live Site</span>
+                        </a>
+                      )}
+                      {project.githubLink && (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name} GitHub repository`}
+                          title="Source Code"
+                          className={`inline-flex items-center gap-1 text-xs font-medium transition-colors ${
+                            isDark
+                              ? 'text-gray-400 hover:text-white'
+                              : 'text-gray-500 hover:text-black'
+                          }`}
+                        >
+                          <Github size={14} />
+                          {!project.liveLink && !project.playStoreLink && <span>Code</span>}
+                        </a>
+                      )}
+                    </div>
+
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors ${
+                        isDark
+                          ? 'text-white hover:text-gray-300'
+                          : 'text-gray-900 hover:text-gray-600'
+                      }`}
+                    >
+                      <span>Details</span>
+                      <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </motion.div>
