@@ -101,6 +101,89 @@ export const projectsData = [
     result: "Built and deployed a containerized URL shortener with real-time click tracking, automated Docker CI/CD, and interactive Swagger/ReDoc API docs."
   },
   {
+    id: 17,
+    name: "COC Upgrade Tracker (Android)",
+    shortDescription: "Offline Clash of Clans upgrade tracker with JSON village parsing, exact alarms, and a home screen widget.",
+    fullDescription:
+      `
+      - Built a 100% offline Clash of Clans upgrade tracker in Kotlin, Jetpack Compose, and Material 3 with zero internet permission or remote data collection
+      - Engineered a custom village JSON parser and static data catalog mapping buildings, traps, heroes, troops, spells, siege machines, pets, Builder Base, and Goblin helpers up to Town Hall 17+
+      - Implemented intelligent clipboard auto-detection on app resume that matches player tags (#TAG) across multiple saved villages to prevent accidental overwrites
+      - Scheduled exact wakeup notifications via AlarmManager (setExactAndAllowWhileIdle) and a BOOT_COMPLETED receiver to alert players the moment a Builder, Lab, or Pet House becomes free
+      - Built an interactive Android Home Screen AppWidget displaying Town Hall badges, earliest free builder countdowns, idle alerts, and one-tap multi-village cycling
+    `,
+    skills: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "Git"],
+    githubLink: "https://github.com/asiradnan/coc-upgrade-tracker",
+    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.cocupgradetracker",
+    image: "/projects/coc_upgrade_tracker_detail.webp",
+    images: [
+      "/projects/coc_upgrade_tracker_detail.webp",
+      "/projects/coc_upgrade_tracker_home.webp"
+    ],
+    status: "Completed",
+    duration: "2 months",
+    category: "Android",
+    motivation: "Built to keep builders and laboratories running without downtime across multiple Clash of Clans villages while staying 100% offline and privacy-first.",
+    result: "Published on Google Play Store with multi-village clipboard tag matching, reboot-persistent exact upgrade notifications, and an interactive home screen widget."
+  },
+  {
+    id: 18,
+    name: "Family Shopping List",
+    shortDescription: "Collaborative multi-family shopping list with signed email invites, SSO auth, and Taka cost tracking.",
+    fullDescription:
+      `
+      - Built a collaborative shopping list web application with a vanilla JavaScript frontend and a containerized Django REST Framework + PostgreSQL backend
+      - Integrated cross-subdomain Single Sign-On (SSO) and CSRF-protected cookie authentication across shoppinglist.asiradnan.com and accounts.asiradnan.com
+      - Implemented multi-family group management allowing owners to create and rename families, switch active lists, and send cryptographically signed email invitation links (django.core.signing)
+      - Added interactive item completion workflows using a native HTML <dialog> modal to record item prices in Taka and automatically compute total family spending
+      - Containerized the REST API backend with Docker, uv, and Gunicorn
+    `,
+    skills: [
+      "Django REST Framework", "JavaScript", "PostgreSQL",
+      "Django", "Python", "Docker", "REST APIs", "HTML", "CSS", "Git"
+    ],
+    githubLink: "https://github.com/asiradnan/shoppinglist",
+    liveLink: "https://shoppinglist.asiradnan.com",
+    image: "/projects/shoppinglist_pending_plus_done.webp",
+    images: [
+      "/projects/shoppinglist_pending_plus_done.webp",
+      "/projects/shoppinglist_adding.webp",
+      "/projects/shoppinglist_nofamily_homepage.webp"
+    ],
+    status: "Completed",
+    duration: "1 month",
+    category: "Full Stack",
+    motivation: "Created to replace scattered family chat messages with a shared, real-time household shopping list that also tracks purchase costs.",
+    result: "Deployed a multi-family shopping platform with signed email invitations, centralized .asiradnan.com SSO, and live expense totals."
+  },
+  {
+    id: 19,
+    name: "Asir Tracker",
+    shortDescription: "Daily habit and metric range tracker with historical goal preservation, SSO auth, and Docker deployment.",
+    fullDescription:
+      `
+      - Developed a full-stack daily habit and personal metric tracker using Django 6, PostgreSQL, HTML, and CSS
+      - Designed custom target-range tracking (min_range to max_range) across 9 measurement units including Kilograms, Taka, Glasses, Steps, Reps, Pages, Minutes, Hours, and Kilometers
+      - Preserved historical streak accuracy by snapshotting each tracker's active min/max goal range onto every daily Record at check-in time, ensuring future goal edits never distort past Goal vs. Miss records
+      - Integrated centralized cross-subdomain Single Sign-On (SSO) with accounts.asiradnan.com via shared session cookies and a custom shadow User model
+      - Containerized for production using Docker (python:3.12-slim + uv), Gunicorn, and WhiteNoise
+    `,
+    skills: ["Django", "PostgreSQL", "Docker", "Python", "HTML", "CSS", "Git"],
+    githubLink: "https://github.com/asiradnan/tracker",
+    liveLink: "https://tracker.asiradnan.com",
+    image: "/projects/tracker_detail.webp",
+    images: [
+      "/projects/tracker_detail.webp",
+      "/projects/tracker_home.webp",
+      "/projects/tracker_create.webp"
+    ],
+    status: "Completed",
+    duration: "1 month",
+    category: "Full Stack",
+    motivation: "Wanted a focused daily check-in tool that evaluates daily habits against flexible target ranges without losing historical accuracy when goals evolve.",
+    result: "Shipped a containerized Django 6 habit and metric tracker with immutable daily goal snapshots and centralized SSO authentication."
+  },
+  {
     id: 8,
     name: "Periodic Table (Android)",
     shortDescription: "Bilingual (English/Bangla) Android chemistry reference for all 118 elements built with Jetpack Compose.",

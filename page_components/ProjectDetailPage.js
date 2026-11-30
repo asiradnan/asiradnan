@@ -60,6 +60,9 @@ const renderDescription = (text, isDark) => {
 
 const ProjectDetailPage = ({ project }) => {
   const { isDark } = useTheme();
+  const galleryImages = project.images?.length ? project.images : (project.image ? [project.image] : []);
+  const [activeImageIndex, setActiveImageIndex] = React.useState(0);
+  const currentImage = galleryImages[activeImageIndex] || project.image;
 
   const currentIndex = projectsData.findIndex((p) => p.id === project.id);
   const prevProject = currentIndex > 0 ? projectsData[currentIndex - 1] : null;
@@ -131,16 +134,62 @@ const ProjectDetailPage = ({ project }) => {
           </div>
         </motion.div>
 
-        {/* Main Image */}
-        {project.image && (
+        {/* Main Image & Optional Screenshot Gallery */}
+        {currentImage && (
           <motion.div
-            className={`relative aspect-video w-full rounded-2xl overflow-hidden mb-16 border shadow-lg ${isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-gray-50'}`}
+            className="mb-16"
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             custom={2}
           >
-            <Image src={project.image} alt={`Screenshot of ${project.name} — ${project.category}`} fill priority fetchPriority="high" className="object-contain" sizes="(max-width: 1024px) 100vw, 1024px" />
+            <div
+              className={`relative aspect-video w-full rounded-2xl overflow-hidden border shadow-lg ${
+                isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-gray-50'
+              }`}
+            >
+              <Image
+                src={currentImage}
+                alt={`Screenshot ${activeImageIndex + 1} of ${project.name} — ${project.category}`}
+                fill
+                priority
+                fetchPriority="high"
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 1024px"
+              />
+            </div>
+
+            {galleryImages.length > 1 && (
+              <div className="mt-4 flex items-center justify-center gap-3 overflow-x-auto py-1">
+                {galleryImages.map((imgSrc, idx) => {
+                  const isSelected = idx === activeImageIndex;
+                  return (
+                    <button
+                      key={imgSrc}
+                      type="button"
+                      onClick={() => setActiveImageIndex(idx)}
+                      aria-label={`View screenshot ${idx + 1} of ${project.name}`}
+                      aria-pressed={isSelected}
+                      className={`relative h-16 w-28 sm:h-20 sm:w-36 rounded-lg overflow-hidden border-2 transition-colors duration-200 shrink-0 ${
+                        isSelected
+                          ? 'border-blue-500'
+                          : isDark
+                            ? 'border-gray-800 bg-gray-900/70 opacity-65 hover:opacity-100 hover:border-gray-700'
+                            : 'border-gray-200 bg-gray-100 opacity-70 hover:opacity-100 hover:border-gray-300'
+                      }`}
+                    >
+                      <Image
+                        src={imgSrc}
+                        alt={`${project.name} thumbnail ${idx + 1}`}
+                        fill
+                        className="object-contain p-1"
+                        sizes="144px"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </motion.div>
         )}
 
