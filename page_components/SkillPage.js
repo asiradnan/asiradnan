@@ -18,13 +18,14 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
-import { projectsData, certificatesData } from '@/data/projectsData';
+import { projectsData } from '@/data/projectsData';
+import { certificatesData } from '@/data/achievementsData';
 import { skillCategories, getSkillStats, getCategoryTotals } from '@/data/skillsData';
 
 const categoryIcons = {
   "Backend Development": Server,
   "Mobile Development": Smartphone,
-  "DevOPS and Tools": Cloud,
+  "DevOps & Tools": Cloud,
   "Frontend Development": Monitor,
   "Database": Database,
   "Programming Languages": Code2,
@@ -281,7 +282,7 @@ const SkillsPage = () => {
       color: isDark ? "text-purple-400" : "text-purple-600",
       bgColor: isDark ? "bg-purple-400/10" : "bg-purple-600/10",
     },
-    "DevOPS and Tools": {
+    "DevOps & Tools": {
       color: isDark ? "text-teal-400" : "text-teal-600",
       bgColor: isDark ? "bg-teal-400/10" : "bg-teal-600/10",
     },

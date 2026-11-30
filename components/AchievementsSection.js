@@ -11,7 +11,7 @@ import {
     ExternalLink
 } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
-import { certificatesData } from '@/data/projectsData';
+import { certificatesData } from '@/data/achievementsData';
 import { useRouter } from 'next/navigation';
 
 export default function AchievementsSection() {

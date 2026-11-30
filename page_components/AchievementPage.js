@@ -13,7 +13,7 @@ import {
     ArrowUp
 } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext';
-import { certificatesData, competitiveProgrammingData } from '@/data/projectsData';
+import { certificatesData, competitiveProgrammingData } from '@/data/achievementsData';
 
 const AchievementsPage = () => {
     const { isDark } = useTheme();

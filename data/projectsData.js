@@ -5,228 +5,222 @@ export const projectsData = [
     shortDescription: "Modern college management web app with role-based access, clubs, forums, and announcements.",
     fullDescription:
       `
-      - Built a comprehensive college management system using Django, deployed via Nginx on AWS
-      - Implemented RBAC to manage departments, classes, clubs, noticeboards, forum posts with comments
-      - Deployed PostgreSQL on Amazon RDS for scalable, reliable database management
-      - Images and files are stored and served via Amazon S3
-      - Integrated Celery with Redis to handle asynchronous email notifications via Amazon SES as background jobs
-      - Set up CI/CD pipelines using GitHub Actions to automate deployments
-      - Achieved 98% code coverage by writing comprehensive tests including asynchronous tasks
+      - Built a comprehensive college management system using Django, deployed via Gunicorn and Nginx on AWS
+      - Implemented RBAC to manage departments, classes, clubs, noticeboards, and forum posts with comments and rate limiting
+      - Deployed PostgreSQL on Amazon RDS for scalable database management and served user media via Amazon S3
+      - Integrated Celery with Redis to process asynchronous email notifications via Amazon SES as background jobs
+      - Configured GitHub Actions CI/CD pipelines spinning up live PostgreSQL and Redis service containers for automated testing
+      - Achieved 98% code coverage across views, models, permissions, and asynchronous Celery tasks
     `,
-    skills: ["Django", "Celery", "Redis", "AWS",
-      // "Amazon S3", "Amazon RDS", "Amazon EC2", "Amazon SES", 
-      "PostgreSQL", "Python", "HTML", "CSS", "JavaScript", "CI/CD", "Nginx", "Git"],
-    // technologies: ["Django", "Celery", "Redis", "AWS", "PostgreSQL", "Python", "HTML", "CSS", "JavaScript", "GitHub Actions", "Gunicorn", "Nginx"],
+    skills: [
+      "Django", "Celery", "Redis", "AWS", "PostgreSQL",
+      "Python", "Docker", "CI/CD", "Nginx", "HTML", "CSS", "JavaScript", "Git"
+    ],
     githubLink: "https://github.com/asiradnan/PulseCampus",
     liveLink: "https://pulsecampus.asiradnan.com/",
     image: "/projects/pulse_campus.webp",
     status: "Completed",
     duration: "4 months",
-    category: "Full Stack"
+    category: "Full Stack",
+    motivation: "Built to unify fragmented academic workflows—departments, classes, student clubs, official notices, and discussions—into one role-aware platform for principals, teachers, and students.",
+    result: "Delivered a production-grade multi-app Django platform on AWS with asynchronous background email processing and 98% automated test coverage."
   },
-  // {
-  //   id: 5,
-  //   name: "SoulSpeak",
-  //   shortDescription: "A full-stack mental well-being platform with real-time chat, forums, and companion certification.",
-  //   fullDescription:
-  //     `
-  //     - Developed a full-stack mental well-being platform enabling users to share experiences, connect with companions, and promote emotional wellness
-  //     - Built a real-time chat system using Socket.IO for one-on-one conversations with typing indicators, chat history, and online presence tracking
-  //     - Designed a companion certification program with assessments, score tracking, and curated mental health training resources
-  //     - Implemented community forums with category-based posts, image sharing, upvotes, comments, and full CRUD functionality
-  //     - Integrated JWT authentication, email verification, password recovery, and secure file uploads with Multer for profile and forum media
-  //     - Created an admin dashboard for managing users, reports, training questions, and account suspensions with PDF export capabilities
-  //     - Developed using React.js, Node.js, Express.js, and MongoDB, with modular architecture and responsive UI built with Tailwind CSS
-  //   `,
-  //   skills: ["React", "Node.js", "Express.js", "MongoDB", "Socket.IO", "JWT", "Tailwind CSS", "Multer", "REST API", "Git"],
-  //   githubLink: "https://github.com/asiradnan/SoulSpeak",
-  //   liveLink: "https://soulspeak.asiradnan.com",
-  //   image: "/projects/soul_speak.webp",
-  //   status: "Completed",
-  //   duration: "3 months",
-  //   category: "Full Stack",
-  //   motivation: "Created to provide a safe space for people to share their mental health experiences and connect with trained companions.",
-  //   result: "Built a comprehensive platform with real-time communication, community engagement, and certification systems for mental health support."
-  // },
   {
     id: 2,
     name: "Asir Tasks (Web)",
-    shortDescription: "Asir Tasks is a comprehensive task management system. This is the web version of it.",
+    shortDescription: "Cross-platform task management web app with real-time Android sync, reminders, and JWT auth.",
     fullDescription:
       `
-      - Create, edit, complete, and delete tasks with due date and time.
-      - Tasks are sorted by due date, with separate tabs for complete and incomplete tasks.
-      - Tasks sync across web and the Android app.
-      - Pop-up notifications with sound for upcoming tasks.
-      - Toggle between light and dark themes.
-      - Optimized for various screen sizes.
+      - Built the web client for Asir Tasks using Next.js 15, React 19, Tailwind CSS, and Radix UI primitives
+      - Powered by a shared Django REST Framework and PostgreSQL backend with SimpleJWT authentication and OpenAPI (Swagger) documentation
+      - Implemented full task lifecycle management with due date/time pickers, chronological sorting, and separate active/completed views
+      - Synchronizes tasks seamlessly across the web dashboard and the native Android client
+      - Added browser pop-up and audio reminder notifications for upcoming tasks along with persistent light/dark themes
     `,
-    skills: ["Django Rest Framework", "PostgreSQL", "Next.js", "Python", "JavaScript", "Authentication", "Git"],
+    skills: [
+      "Next.js", "React", "Tailwind CSS", "Django REST Framework",
+      "PostgreSQL", "Python", "JavaScript", "REST APIs", "Git"
+    ],
     githubLink: "https://github.com/asiradnan/tasks",
     liveLink: "https://tasks.asiradnan.com",
-    image: '/projects/asirtasks.webp',
+    image: "/projects/asirtasks.webp",
     status: "Completed",
     duration: "3 months",
     category: "Full Stack",
-    motivation: "Why can't I have my own Google Tasks?",
-    result: "Built a Google Tasks alternative."
+    motivation: "Wanted a fast, self-hosted Google Tasks alternative that shares data seamlessly between a modern web dashboard and a native offline-first Android app.",
+    result: "Deployed a cross-platform task management web application synchronized with a shared Django REST Framework API and PostgreSQL database."
   },
   {
     id: 16,
     name: "Asir Tasks (Android)",
-    shortDescription: "An offline-first Android task management client built with Kotlin and Jetpack Compose.",
-    fullDescription: "The Android client for Asir Tasks, built with Kotlin and Jetpack Compose. Manage tasks offline with a local Room database, and sync in the background with the shared Django backend whenever you're online. Features include alarm-based reminders, secure authentication, and dark mode.",
-    skills: ["Android", "Kotlin", "Jetpack Compose", "Room Database", "WorkManager"],
+    shortDescription: "Offline-first Android task manager with 4-phase WorkManager sync, Room DB, and exact alarm reminders.",
+    fullDescription:
+      `
+      - Architected an offline-first Android client in Kotlin and Jetpack Compose (Material 3) following MVVM and Repository patterns
+      - Built a 4-phase WorkManager background sync engine with Last-Write-Wins conflict resolution, soft-delete propagation, and atomic Room database transactions
+      - Implemented a thread-safe OkHttp Authenticator with Retrofit and Jetpack DataStore for automatic JWT access/refresh token rotation
+      - Engineered exact task reminders via AlarmManager (setExactAndAllowWhileIdle) paired with a BOOT_COMPLETED BroadcastReceiver to restore alarms after device reboot
+      - Added reactive Flow-based network connectivity monitoring and live sync status indicators across light and dark themes
+    `,
+    skills: [
+      "Android", "Kotlin", "Jetpack Compose", "Room Database",
+      "WorkManager", "Retrofit", "Jetpack DataStore", "MVVM", "REST APIs", "Git"
+    ],
     githubLink: "https://github.com/asiradnan/tasks-android/",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
     image: "/projects/asirtasks-android.webp",
     status: "Completed",
     duration: "3 months",
-    category: "Android"
+    category: "Android",
+    motivation: "Designed to provide instant, reliable mobile task management that works 100% offline while automatically reconciling changes with the web platform once connectivity returns.",
+    result: "Published on Google Play Store featuring conflict-free offline synchronization, automatic JWT token refresh, and reboot-persistent alarm notifications."
   },
-  // {
-  //   id: 2,
-  //   name: "Cross Platform Todo App (Web and Android)",
-  //   shortDescription: "A comprehensive task management system with Android & Web platforms that managed more than 2,500 tasks.",
-  //   fullDescription:
-  //     `
-  //     - Designed a cross-platform task management system (Android & Web) that managed more than 2,500 tasks
-  //     - Implemented user authentication and task management APIs using FastAPI with a lightweight SQLite database
-  //     - Created a Next.js web frontend to support task management, profile update, and authentication flows
-  //     - Configured notifications, theme switching (dark/light), and tabbed views for completed/incomplete tasks
-  //     - Developed Kotlin-based Android app with an offline-first architecture; enabled seamless synchronization with the server
-  //     - Hosted backend and frontend on a DigitalOcean VPS with Nginx
-  //   `,
-  //   skills: ["FastAPI", "SQLite", "Next.js", "Kotlin", "Android", "Python", "JavaScript", "Nginx", "DigitalOcean", "Authentication", "Offline-First", "CI/CD", "Git"],
-  //   githubLink: "https://github.com/asiradnan/todo_nextjs_frontend",
-  //   liveLink: "https://todo.asiradnan.com",
-  //   image: '/projects/todo_web.webp',
-  //   status: "Completed",
-  //   duration: "3 months",
-  //   category: "Full Stack",
-  //   motivation: "Needed a reliable task management system that works seamlessly across web and mobile platforms with offline capabilities.",
-  //   result: "Successfully built and deployed a cross-platform solution managing over 2,500 tasks with real-time synchronization."
-  // },
   {
     id: 3,
     name: "Chotto URL",
-    shortDescription: "A full-stack URL shortener with click analytics and usage tracking for user engagement insights.",
+    shortDescription: "Full-stack URL shortener with real-time click analytics, Swagger API docs, and Cloud Run deployment.",
     fullDescription:
       `
-      - Developed a full-stack URL shortener using React and Django REST Framework
-      - Implemented click analytics and usage tracking, providing insights on user engagement through statistics
-      - Deployed the app on a self-hosted VPS with Nginx, ensuring responsive design, fast redirects and secure API integration
+      - Developed a full-stack URL shortener with a React 19, Vite, and Tailwind CSS frontend connected to a Django REST Framework and PostgreSQL backend
+      - Implemented URL deduplication, custom short-code generation, and real-time analytics tracking active links, total links, and click counts
+      - Documented REST endpoints with interactive OpenAPI 3 schemas (Swagger UI and ReDoc) via drf-spectacular
+      - Containerized the backend with Docker and Gunicorn and automated Docker Hub image publishing via GitHub Actions CI/CD
+      - Deployed across Google Cloud Run and Nginx with fast redirect resolution and client-side URL validation
     `,
-    skills: ["React", "Django REST Framework", "Python", "JavaScript", "Analytics", "Statistics", "Nginx", "VPS", "API Development", "Git"],
+    skills: [
+      "React", "Django REST Framework", "Tailwind CSS", "PostgreSQL",
+      "Docker", "Google Cloud", "CI/CD", "Python", "JavaScript", "REST APIs", "Nginx", "Git"
+    ],
     githubLink: "https://github.com/asiradnan/url-shortener",
     liveLink: "https://chottourl.asiradnan.com",
     image: "/projects/chotto_url.webp",
     status: "Completed",
     duration: "2 months",
     category: "Full Stack",
-    motivation: "Wanted to create a simple yet powerful URL shortening service with detailed analytics for better understanding of link engagement.",
-    result: "Built a reliable URL shortener with comprehensive analytics dashboard and fast redirect performance."
+    motivation: "Wanted to create a fast, minimalist URL shortening service with live engagement statistics and well-documented REST APIs.",
+    result: "Built and deployed a containerized URL shortener with real-time click tracking, automated Docker CI/CD, and interactive Swagger/ReDoc API docs."
   },
   {
     id: 8,
     name: "Periodic Table (Android)",
-    shortDescription: "Modern Android app for the periodic table with 118 elements, multi-language, and dark/light themes.",
-    fullDescription: "An Android app built with Jetpack Compose featuring a list of 118 elements, each with detailed information. Supports light/dark themes, Bangla/English language selection, and search in both languages. Clean MVVM architecture and smooth Compose UI.",
+    shortDescription: "Bilingual (English/Bangla) Android chemistry reference for all 118 elements built with Jetpack Compose.",
+    fullDescription:
+      `
+      - Built an interactive chemistry reference app for all 118 elements using Kotlin, Jetpack Compose, and Material 3
+      - Engineered a bilingual English/Bangla localization system translating element names, chemical classifications, states of matter, and numeric properties into Bangla numerals (০–৯)
+      - Implemented real-time search supporting element lookup by English name, Bangla script, or atomic symbol
+      - Designed adaptive layouts targeting both phones and tablets/foldables (600dp+ breakpoints) with persistent theme and language preferences
+      - Configured R8/ProGuard code shrinking and resource optimization for production distribution on Google Play
+    `,
     skills: ["Kotlin", "Jetpack Compose", "Android", "MVVM", "Git"],
-    // technologies: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "MVVM"],
     githubLink: "https://github.com/asiradnan/Periodic-Table",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.periodictable",
     image: "/projects/periodic_table_android.webp",
     status: "Completed",
     duration: "2 months",
-    category: "Android"
+    category: "Android",
+    motivation: "Created to provide students with a fast, offline, ad-free periodic table reference featuring native Bangla and English support.",
+    result: "Published on Google Play Store with 118 detailed element profiles, instant bilingual search, and responsive phone/tablet layouts."
   },
   {
     id: 4,
     name: "CopyPasta",
-    shortDescription: "Quickly transfer text or files between devices with a simple key—no logins, no installs.",
-    fullDescription: "CopyPasta is a free web app for fast, secure transfer of text or files between devices. No cables, no software, no risky logins—just open the site, paste or upload, and access from any device using your chosen key. Content can be edited or deleted for privacy.",
-    skills: ["Django", "HTML", "CSS", "JavaScript", "Unit Testing", "AWS",
-      //  "Amazon S3", "Amazon CloudFront", 
-      "CI/CD", "Git"],
-    // technologies: ["Django", "HTML", "CSS", "JavaScript", "Amazon S3", "Amazon CloudFront", "CI/CD"],
+    shortDescription: "Frictionless cross-device text and file transfer web app powered by Django, Amazon S3, and CloudFront.",
+    fullDescription:
+      `
+      - Built a frictionless cross-device text and file transfer web app using Django and PostgreSQL—requiring zero logins or software installs
+      - Integrated Amazon S3 (via django-storages and boto3) with Amazon CloudFront CDN for fast media storage and delivery, paired with automatic S3 file cleanup on deletion
+      - Implemented full CRUD key workflows allowing users to create, retrieve, update, or permanently purge shared text and files using a custom key
+      - Configured GitHub Actions CI pipeline running automated unit tests and coverage checks on every push
+      - Deployed on Amazon EC2 using Gunicorn and Nginx
+    `,
+    skills: [
+      "Django", "PostgreSQL", "AWS", "Python", "CI/CD",
+      "Nginx", "HTML", "CSS", "JavaScript", "Git"
+    ],
     githubLink: "https://github.com/asiradnan/copypasta",
     liveLink: "https://copypasta.asiradnan.com",
     image: "/projects/copy_pasta.webp",
     status: "Completed",
     duration: "1 month",
-    category: "Full Stack"
+    category: "Full Stack",
+    motivation: "Built to solve the everyday friction of moving a snippet of text or a file between a phone and a desktop without signing into accounts or connecting cables.",
+    result: "Deployed a cloud-backed transfer utility on AWS (EC2, S3, CloudFront) with automated CI testing and instant key-based retrieval."
   },
-  // {
-  //   id: 6,
-  //   name: "Apartment Management System",
-  //   shortDescription: "A scalable apartment management platform with RBAC, complaint handling, billing, and community features.",
-  //   fullDescription:
-  //     `
-  //     - Built and deployed a scalable apartment management platform using Next.js on a DigitalOcean VPS
-  //     - Implemented Role-Based Access Control (RBAC) for secure complaint handling, billing, and resident onboarding
-  //     - Developed a community forum with support for posts, comments, and media sharing for events
-  //     - Integrated automated email notifications for complaint status, billing updates, and resident approvals
-  //     - Designed responsive UI with modern components for managing apartments, residents, and maintenance requests
-  //     - Deployed with Nginx for optimized performance and reliability
-  //   `,
-  //   skills: ["Next.js", "React", "Node.js", "MongoDB", "Tailwind CSS", "RBAC", "Email Integration", "Nginx", "DigitalOcean", "Git"],
-  //   githubLink: "https://github.com/asiradnan/AMS",
-  //   liveLink: "https://ams.asiradnan.com",
-  //   image: "/projects/ams.webp",
-  //   status: "Completed",
-  //   duration: "2 months",
-  //   category: "Full Stack",
-  //   motivation: "Designed to streamline apartment management operations and improve communication between residents and management.",
-  //   result: "Successfully deployed a full-featured management system handling complaints, billing, and community engagement."
-  // },
   {
     id: 9,
     name: "Send Wish",
-    shortDescription: "Send wishes to whoever you want without revealing your identity!",
-    fullDescription: "An anonymous email sender web application built using HTML, CSS, and Django. Send heartfelt wishes, greetings, or messages to anyone via email — without revealing your identity.",
-    skills: ["Django", "HTML", "CSS", "Docker", "Google Cloud"],
-    // technologies: ["Kotlin", "Jetpack Compose", "Material 3", "Android", "MVVM"],
+    shortDescription: "Anonymous email greeting web app supporting file attachments, containerized on Google Cloud Run.",
+    fullDescription:
+      `
+      - Built an anonymous email greeting and messaging platform using Django, Python, HTML, and CSS
+      - Implemented SMTP email dispatch via Django's EmailMessage API with support for custom subjects, message bodies, and multipart file/image attachments
+      - Added real-time delivery status feedback using Django's messages framework
+      - Containerized the application with Docker, Gunicorn, and WhiteNoise and deployed serverless containers on Google Cloud Run
+    `,
+    skills: ["Django", "Python", "Docker", "Google Cloud", "HTML", "CSS", "Git"],
     githubLink: "https://github.com/asiradnan/sendwish",
     liveLink: "https://sendwish.asiradnan.com/",
     image: "/projects/sendwish.webp",
     status: "Completed",
     duration: "1 month",
-    category: "Full Stack"
+    category: "Full Stack",
+    motivation: "Created to let users send surprise wishes, greetings, and attachments via email without exposing their personal email address.",
+    result: "Shipped a containerized Django email service on Google Cloud Run supporting instant anonymous messages and file attachments."
   },
   {
     id: 10,
     name: "Tasbih Counter (Android)",
-    shortDescription: "A simple, elegant digital tasbih counter for counting dhikr and prayers.",
-    fullDescription: "A digital tasbih counter built with Kotlin and Jetpack Compose. Completely offline with no data collection, keeping your spiritual practice private. Features include one-tap counting, instant reset, Islamic-inspired design, and light/dark modes.",
+    shortDescription: "Privacy-first offline digital tasbih counter with left-hand mode, haptics, and 33-count cycle progress.",
+    fullDescription:
+      `
+      - Built a privacy-first, 100% offline digital Tasbih counter using Kotlin, Jetpack Compose, and Material 3 with zero permissions or data collection
+      - Designed an ergonomic Left-Hand / Right-Hand mode that dynamically mirrors primary increment and decrement thumb controls for one-handed use
+      - Implemented preset Dhikr modes with an animated 33-count progress indicator, haptic feedback cues on milestone counts, and soft audio completion alerts via MediaPlayer
+      - Crafted directional vertical slide counter animations (AnimatedContent) and tactile button scale micro-interactions
+      - Published on Google Play Store with R8 code minification, resource shrinking, and full debug symbol support
+    `,
     skills: ["Kotlin", "Jetpack Compose", "Android", "Git"],
     githubLink: "https://github.com/asiradnan/Tasbih-Counter",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.tasbihcounter",
     image: "/projects/tasbihcounter.webp",
     status: "Completed",
     duration: "1 month",
-    category: "Android"
+    category: "Android",
+    motivation: "Wanted a distraction-free, completely private digital tasbih app with thoughtful one-handed ergonomics and subtle haptic/audio feedback.",
+    result: "Published on Google Play Store with zero permissions required, left/right-hand layouts, and 33-count cycle tracking."
   },
   {
     id: 7,
     name: "QR Code",
-    shortDescription: "Make customized qr code from any text or link!",
-    fullDescription: "Tool to create customized QR Code from any text or link. It supports custom sizes that helps when printing.",
-    skills: ["Python", "Django", "HTML", "CSS", "JavaScript", "Nginx", "Git"],
-    // technologies: ["Django", "HTML", "CSS", "JavaScript", "Nginx"],
+    shortDescription: "Customizable high-DPI QR code generator with custom colors, deployed via Docker on Google Cloud Run.",
+    fullDescription:
+      `
+      - Built a customizable QR code generator web app using Python, Django, and Pillow
+      - Engineered in-memory PNG generation (BytesIO + Base64 encoding) without server disk writes, supporting custom foreground/background colors and dynamic print-resolution scaling
+      - Set up automated CI testing with GitHub Actions and containerized deployment to Google Cloud Run via Docker and Google Cloud Build
+    `,
+    skills: ["Python", "Django", "Docker", "Google Cloud", "CI/CD", "HTML", "CSS", "JavaScript", "Nginx", "Git"],
     githubLink: "https://github.com/asiradnan/qrcode",
     liveLink: "https://qr.asiradnan.com/",
     image: "/projects/qr.webp",
     status: "Completed",
     duration: "1 month",
-    category: "Full Stack"
+    category: "Full Stack",
+    motivation: "Created to generate high-resolution, color-customized QR codes suitable for large-format printing without watermarks or sign-ups.",
+    result: "Deployed a stateless, containerized QR generation tool on Google Cloud Run with automated Cloud Build and GitHub Actions CI."
   },
   {
     id: 11,
     name: "Tic Tac Toe",
-    shortDescription: "A game where you can play against your friend or an AI.",
-    fullDescription: "A web-based Tic Tac Toe game built using HTML, CSS, and vanilla JavaScript. Features a two-player mode as well as a single-player mode against an AI opponent with responsive design.",
-    skills: ["HTML", "CSS", "JavaScript", "Game Development"],
+    shortDescription: "Interactive Tic Tac Toe game with single-player AI heuristics, move undo, and persistent score tracking.",
+    fullDescription:
+      `
+      - Built a web-based Tic Tac Toe game using vanilla JavaScript, HTML, and CSS supporting both local 2-player and single-player vs. AI modes
+      - Implemented rule-based AI win/block heuristics, move confirmation before AI turns, and single-step move undo
+      - Added persistent multi-round score tracking, customizable player names, and automatic starting-player rotation for fair rematches
+    `,
+    skills: ["JavaScript", "HTML", "CSS", "Git"],
     githubLink: "https://github.com/asiradnan/Tic-Tac-Toe",
     liveLink: "https://tictactoe.asiradnan.com/",
     image: "/projects/tictactoe.webp",
@@ -234,25 +228,17 @@ export const projectsData = [
     duration: "1 week",
     category: "Mini Projects"
   },
-  // {
-  //   id: 13,
-  //   name: "YouTube Clone",
-  //   shortDescription: "A responsive frontend clone of YouTube with video fetching capabilities.",
-  //   fullDescription: "A frontend clone of the YouTube web interface created to practice responsive CSS design and external API integration. It fetches video data dynamically and mimics the core viewing experience.",
-  //   skills: ["HTML", "CSS", "JavaScript", "API Integration", "Responsive Design"],
-  //   githubLink: "https://github.com/asiradnan/YouTube-Clone",
-  //   liveLink: "https://yt.asiradnan.com",
-  //   image: "/projects/youtube_clone.webp",
-  //   status: "Completed",
-  //   duration: "2 weeks",
-  //   category: "Mini Projects"
-  // },
   {
     id: 14,
     name: "Calculator",
-    shortDescription: "A basic functional calculator.",
-    fullDescription: "A sleek and responsive web-based calculator built entirely with vanilla JavaScript, HTML, and CSS. It supports basic arithmetic operations and provides a clean user interface.",
-    skills: ["HTML", "CSS", "JavaScript"],
+    shortDescription: "Responsive web calculator supporting arithmetic, exponents, modulo, percentages, and Ans recall.",
+    fullDescription:
+      `
+      - Built a responsive web calculator using vanilla JavaScript, HTML, and CSS
+      - Implemented standard arithmetic operations alongside exponentiation (^), modulo/remainder (Rem), and percentage (%) evaluation
+      - Added previous-answer (Ans) memory recall, scientific notation formatting for large numbers, and an On/Off power state toggle
+    `,
+    skills: ["JavaScript", "HTML", "CSS", "Git"],
     githubLink: "https://github.com/asiradnan/Calculator",
     liveLink: "https://calculator.asiradnan.com",
     image: "/projects/calculator.webp",
@@ -260,393 +246,8 @@ export const projectsData = [
     duration: "1 week",
     category: "Mini Projects"
   }
-  // {
-  //   id: 15,
-  //   name: "Quiz",
-  //   shortDescription: "A trivia quiz web application built using HTML, CSS, and JavaScript.",
-  //   fullDescription: "A trivia quiz web application built using HTML, CSS, and JavaScript. Test your knowledge across various topics with questions fetched live from the Open Trivia Database API.",
-  //   skills: ["HTML", "CSS", "JavaScript"],
-  //   githubLink: "https://github.com/asiradnan/quiz",
-  //   liveLink: "https://quiz.asiradnan.com",
-  //   image: "/projects/quiz.webp",
-  //   status: "Completed",
-  //   duration: "1 week",
-  //   category: "Mini Projects"
-  // }
 ];
 
-
-
-
-export const certificatesData = [
-  {
-    id: 1,
-    name: "ICPC Asia Dhaka Regional 2023 Contestant",
-    issuingOrganization: "ICPC Global",
-    issueDate: "2023-12-09",
-    expiryDate: null,
-    credentialId: "WSTHJPP10AEF",
-    skills: ["Competitive Programming", "C++", "Algorithms", "Data Structures", "Teamwork"],
-    image: "/certificates/2024-ICPC Asia Dhaka RC-Asir Adnan-HONORABLE.webp",
-    pdfLink: null,
-    verificationLink: "https://icpc.global/ICPCID/WSTHJPP10AEF",
-    description: "Participated as a regional contestant in the 2023 ICPC Asia Dhaka Regional Contest"
-  },
-  {
-    id: 2,
-    name: "National Collegiate Programming Contest 2023",
-    issuingOrganization: "NCPC Bangladesh",
-    issueDate: "2023-11-01",
-    expiryDate: null,
-    credentialId: null,
-    skills: ["Competitive Programming", "C++", "Algorithms", "Data Structures", "Teamwork"],
-    image: "/certificates/ncpc.webp",
-    pdfLink: null,
-    verificationLink: null,
-    description: "Participant in the 2023 National Collegiate Programming Contest"
-  },
-  {
-    id: 3,
-    name: "Web Development Fundamentals",
-    issuingOrganization: "IBM SkillsBuild",
-    issueDate: "2025-10-21",
-    expiryDate: null,
-    credentialId: "6c7fb15b-77e4-437d-a57f-1992f06286a4",
-    skills: ["HTML", "CSS", "JavaScript", "Web Development", "Frontend"],
-    image: "/certificates/ibm.webp",
-    pdfLink: null,
-    verificationLink: "https://www.credly.com/badges/6c7fb15b-77e4-437d-a57f-1992f06286a4",
-    description: "Completed Web Development Fundamentals course provided by IBM SkillsBuild"
-  },
-
-  {
-    id: 4,
-    name: "Python Essentials 1",
-    issuingOrganization: "Cisco Networking Academy",
-    issueDate: "2025-10-25",
-    expiryDate: null,
-    credentialId: null,
-    skills: ["Python", "Programming Fundamentals", "Data Types", "Control Flow", "Functions", "Lists", "Dictionaries"],
-    image: "/certificates/PythonEssentials1.webp",
-    pdfLink: null,
-    verificationLink: "https://www.credly.com/badges/f34ddd55-e352-4c7d-b7eb-4f8888881fb8",
-    description: "Completed Python Essentials 1 course provided by Cisco Networking Academy in collaboration with OpenEDG Python Institute"
-  },
-  {
-    id: 5,
-    name: "Problem Solving (Basic)",
-    issuingOrganization: "HackerRank",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "248ce0206dcc",
-    skills: ["Algorithms", "Logic", "Problem Solving"],
-    image: "/certificates/problem_solving_basic certificate_page-0001.webp",
-    verificationLink: "https://www.hackerrank.com/certificates/248ce0206dcc",
-    description: "HackerRank certification in basic problem solving"
-  },
-  {
-    id: 6,
-    name: "Problem Solving (Intermediate)",
-    issuingOrganization: "HackerRank",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "4d919ca4d757",
-    skills: ["Algorithms", "Logic", "Problem Solving"],
-    image: "/certificates/problem_solving_intermediate certificate-1.webp",
-    verificationLink: "https://www.hackerrank.com/certificates/4d919ca4d757",
-    description: "HackerRank certification in intermediate level problem solving"
-  },
-  {
-    id: 7,
-    name: "Python (Basic)",
-    issuingOrganization: "HackerRank",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "27b427683df5",
-    skills: ["Python", "Syntax", "Data Types"],
-    image: "/certificates/python_basic certificate (2)_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.hackerrank.com/certificates/27b427683df5",
-    description: "HackerRank certification in basic Python programming"
-  },
-  {
-    id: 8,
-    name: "Rest API (Intermediate)",
-    issuingOrganization: "HackerRank",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "81840051d371",
-    skills: ["REST APIs", "HTTP", "JSON", "CRUD"],
-    image: "/certificates/rest_api_intermediate certificate_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.hackerrank.com/certificates/81840051d371",
-    description: "Intermediate-level certification on REST API usage and design"
-  },
-  {
-    id: 9,
-    name: "SQL (Basic)",
-    issuingOrganization: "HackerRank",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "37eb45ef5b45",
-    skills: ["SQL", "Queries", "Filtering", "Sorting"],
-    image: "/certificates/sql_basic certificate_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.hackerrank.com/certificates/37eb45ef5b45",
-    description: "Basic certification in SQL from HackerRank"
-  },
-  {
-    id: 10,
-    name: "SQL (Intermediate)",
-    issuingOrganization: "HackerRank",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "548886971765",
-    skills: ["Joins", "Aggregations", "Subqueries"],
-    image: "/certificates/sql_intermediate certificate_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.hackerrank.com/certificates/548886971765",
-    description: "Intermediate-level certification in SQL from HackerRank"
-  },
-  {
-    id: 11,
-    name: "Python Data Structures",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CT-T3RZ35SS",
-    skills: ["Lists", "Dictionaries", "Tuples", "Sets"],
-    image: "/certificates/Python Data Structures_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CT-T3RZ35SS",
-    description: "Covers common data structures in Python"
-  },
-  {
-    id: 12,
-    name: "Introduction to JavaScript",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CC-RTHX9YWW",
-    skills: ["JavaScript", "Variables", "Functions", "DOM"],
-    image: "/certificates/IntroductionToJavascript_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CC-RTHX9YWW",
-    description: "Introductory course in JavaScript basics"
-  },
-  {
-    id: 13,
-    name: "SQL Intermediate",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CC-XUOEIUJ1",
-    skills: ["SQL", "Aggregations", "Joins", "Subqueries"],
-    image: "/certificates/sql_intermediate.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CC-XUOEIUJ1",
-    description: "Covers intermediate SQL concepts"
-  },
-  {
-    id: 14,
-    name: "Python for Beginners",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CT-MC4WHKVG",
-    skills: ["Python", "Basics", "Functions"],
-    image: "/certificates/Python for beginners_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CT-MC4WHKVG",
-    description: "Introductory Python programming course"
-  },
-  {
-    id: 15,
-    name: "Python Intermediate",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CT-K1WF8VQ2",
-    skills: ["Python", "OOP", "Modules", "Error Handling"],
-    image: "/certificates/Intermediate Python_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CT-K1WF8VQ2",
-    description: "Intermediate concepts in Python programming"
-  },
-  {
-    id: 16,
-    name: "C++",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CT-C1PUBLRE",
-    skills: ["C++", "Syntax", "Functions", "OOP"],
-    image: "/certificates/C++_page-0001.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CT-C1PUBLRE",
-    description: "C++ programming fundamentals course"
-  },
-  {
-    id: 17,
-    name: "Introduction to SQL",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CC-OJHW1IGV",
-    skills: ["SQL", "Tables", "Select", "Where", "Joins"],
-    image: "/certificates/Into_to_SQL_sololearn.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CC-OJHW1IGV",
-    description: "Basic introduction to SQL concepts"
-  },
-  {
-    id: 18,
-    name: "Introduction to Java",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CC-CMP7GVLJ",
-    skills: ["Java", "Data Types", "Conditionals"],
-    image: "/certificates/intro_to_java.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CC-CMP7GVLJ",
-    description: "Basic Java programming course"
-  },
-  {
-    id: 19,
-    name: "SEO with AI",
-    issuingOrganization: "SoloLearn",
-    issueDate: null,
-    expiryDate: null,
-    credentialId: "CC-PUXEY9XC",
-    skills: ["SEO", "AI Tools", "Content Optimization"],
-    image: "/certificates/seo_with_ai_sololearn.webp",
-    pdfLink: null,
-    verificationLink: "https://www.sololearn.com/certificates/CC-PUXEY9XC",
-    description: "Covers SEO techniques and AI integration"
-  }
-];
-
-export const competitiveProgrammingData = [
-  {
-    id: 1,
-    platform: "Codeforces",
-    username: "asiradnan",
-    profileLink: "https://codeforces.com/profile/asiradnan",
-    logo: "/platforms/codeforces.png",
-    stats: {
-      Rating: "1321",
-      MaxRating: "1321",
-      Rank: "Pupil",
-      ProblemsSolved: "1160+"
-    },
-    achievements: [
-      // "Pupil Rank Achievement",
-      "Solved 1150+ problems",
-      "Participated in 50+ contests"
-    ]
-  },
-  {
-    id: 2,
-    platform: "LeetCode",
-    username: "asiradnan",
-    profileLink: "https://leetcode.com/u/asiradnan/",
-    logo: "/platforms/leetcode.png",
-    stats: {
-      ProblemsSolved: "310+",
-      EasyProblems: "85+",
-      MediumProblems: "210+",
-      HardProblems: "15+"
-    },
-    achievements: [
-      "310+ Problems Solved",
-      "5 badges earned"
-    ]
-  },
-  {
-    id: 3,
-    platform: "CodeChef",
-    username: "asiradnan",
-    profileLink: "https://www.codechef.com/users/asiradnan",
-    logo: "/platforms/codechef.png",
-    stats: {
-      Rating: "1569",
-      MaxRating: "1602",
-      Rank: "3★",
-      ProblemsSolved: "220+"
-    },
-    achievements: [
-      "3★ Rank Achievement",
-      "Solved 220+ problems"
-    ]
-  },
-  {
-    id: 4,
-    platform: "BeeCrowd",
-    username: "asiradnan",
-    profileLink: "https://judge.beecrowd.com/en/profile/655116",
-    logo: "/platforms/beecrowd.png",
-    stats: {
-      UniversityRanking: "1",
-      CountryRanking: "21",
-      WorldRanking: "400",
-      ProblemsSolved: "405+"
-    },
-    achievements: [
-      "Top 1% WorldWide",
-      "1st in BRAC University",
-
-    ]
-  },
-  {
-    id: 5,
-    platform: "CSES",
-    username: "asiradnan",
-    profileLink: "https://cses.fi/problemset/user/171849",
-    logo: "/platforms/cses.png",
-    stats: {
-      ProblemsSolved: "75+"
-    },
-    achievements: [
-      "Solved 75+ classic problems",
-    ]
-  },
-  {
-    id: 6,
-    platform: "HackerRank",
-    username: "asiradnan",
-    profileLink: "https://www.hackerrank.com/profile/asiradnan",
-    logo: "/platforms/hackerrank.png",
-    stats: {
-      stars: "5-star C++, 5-star SQL",
-      // problemsSolved: "100+",
-      badges: "4",
-      certificates: "6"
-    },
-    achievements: [
-      "5-star in C++, SQL",
-      "Multiple domain certifications",
-    ]
-  },
-  // {
-  //   id: 4,
-  //   platform: "AtCoder",
-  //   username: "asiradnan",
-  //   profileLink: "https://atcoder.jp/users/asiradnan",
-  //   logo: "/platforms/atcoder.png", // Add your logo
-  //   stats: {
-  //     rating: "Brown",
-  //     highestRating: "Brown",
-  //     problemsSolved: "50+"
-  //   },
-  //   achievements: [
-  //     "Active contest participant",
-  //     "Algorithmic problem solver"
-  //   ]
-  // }
-];
-
-// Helper functions to get related data
 export const getProjectsBySkill = (skill) => {
   return projectsData.filter(project =>
     project.skills.some(projectSkill =>
@@ -655,45 +256,7 @@ export const getProjectsBySkill = (skill) => {
   );
 };
 
-export const getCertificatesBySkill = (skill) => {
-  return certificatesData.filter(certificate =>
-    certificate.skills.some(certSkill =>
-      certSkill.toLowerCase().includes(skill.toLowerCase())
-    )
-  );
-};
-
 export const getSkillsByProject = (projectId) => {
   const project = projectsData.find(p => p.id === projectId);
   return project ? project.skills : [];
-};
-
-export const getAllSkills = () => {
-  const projectSkills = projectsData.flatMap(project => project.skills);
-  const certificateSkills = certificatesData.flatMap(certificate => certificate.skills);
-  const competitiveSkills = competitiveProgrammingData.flatMap(platform =>
-    platform.achievements || []
-  );
-  return [...new Set([...projectSkills, ...certificateSkills, ...competitiveSkills])].sort();
-};
-
-export const educationData = {
-  degree: "Bachelor of Science in Computer Science",
-  institution: "BRAC University",
-  location: "Dhaka, Bangladesh",
-  startDate: "2022",
-  endDate: "2027",
-  status: "Expected Graduation: February 2027",
-  // gpa: "3.76 out of 4.00",
-  // achievements: ["Dean's List"],
-  relevantCourses: [
-    "Algorithms",
-    "Data Structures",
-    "Object Oriented Programming",
-    "Database Management Systems",
-    "Operating Systems",
-    "Computer Networks",
-    "Software Engineering",
-    "Web Programming"
-  ]
 };

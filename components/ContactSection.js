@@ -2,16 +2,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
-    Mail,
-    Github,
-    Linkedin,
-    Twitter,
     Send,
     Copy,
     Check,
     ArrowUp
 } from 'lucide-react';
 import { useTheme } from '@/components/ThemeContext'
+import { socialLinks } from '@/data/profileData';
 import emailjs from '@emailjs/browser';
 
 export default function ContactSection() {
@@ -25,37 +22,6 @@ export default function ContactSection() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState('');
     const formRef = useRef(null);
-
-    const socialLinks = React.useMemo(() => [
-        {
-            name: "Email",
-            icon: Mail,
-            value: "hello@asiradnan.com",
-            link: "mailto:hello@asiradnan.com",
-            handle: "hello@asiradnan.com"
-        },
-        {
-            name: "GitHub",
-            icon: Github,
-            value: "asiradnan",
-            link: "https://github.com/asiradnan",
-            handle: "@asiradnan"
-        },
-        {
-            name: "LinkedIn",
-            icon: Linkedin,
-            value: "asiradnan",
-            link: "https://linkedin.com/in/asiradnan",
-            handle: "in/asiradnan"
-        },
-        // { 
-        //   name: "Twitter", 
-        //   icon: Twitter, 
-        //   value: "yourhandle",
-        //   link: "https://twitter.com/yourhandle",
-        //   handle: "@yourhandle" 
-        // }
-    ], []);
 
     useEffect(() => {
         const observer = new IntersectionObserver(
