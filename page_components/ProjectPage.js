@@ -3,7 +3,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Code2, Database, Monitor, Github, ExternalLink, Sparkles,
+  Code2, Database, Monitor, Github, ExternalLink, Puzzle,
   LayoutGrid, Layers, Smartphone, ChevronRight, ArrowUp
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -24,7 +24,7 @@ const getCategoryIcon = (category) => {
     case 'All': return LayoutGrid;
     case 'Full Stack': return Layers;
     case 'Android': return Smartphone;
-    case 'Mini Projects': return Sparkles;
+    case 'Mini Projects': return Puzzle;
     case 'Front End': return Monitor;
     case 'Backend': return Database;
     default: return Code2;
