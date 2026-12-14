@@ -103,28 +103,32 @@ export const projectsData = [
   {
     id: 17,
     name: "COC Upgrade Tracker (Android)",
-    shortDescription: "Offline Clash of Clans upgrade tracker with JSON village parsing, exact alarms, and a home screen widget.",
+    shortDescription: "Offline Clash of Clans upgrade tracker with multi-account JSON sync, stacked boost math, exact alarms and a live home widget.",
     fullDescription:
       `
-      - Built a 100% offline Clash of Clans upgrade tracker in Kotlin, Jetpack Compose, and Material 3 with zero internet permission or remote data collection
-      - Engineered a custom village JSON parser and static data catalog mapping buildings, traps, heroes, troops, spells, siege machines, pets, Builder Base, and Goblin helpers up to Town Hall 17+
-      - Implemented intelligent clipboard auto-detection on app resume that matches player tags (#TAG) across multiple saved villages to prevent accidental overwrites
-      - Scheduled exact wakeup notifications via AlarmManager (setExactAndAllowWhileIdle) and a BOOT_COMPLETED receiver to alert players the moment a Builder, Lab, or Pet House becomes free
-      - Built an interactive Android Home Screen AppWidget displaying Town Hall badges, earliest free builder countdowns, idle alerts, and one-tap multi-village cycling
+      - Built an offline Android app in Kotlin and Jetpack Compose that reads Clash of Clans Data Export JSON with no internet permission or backend
+      - Wrote a custom JSON parser (no Gson/Moshi) and TH1–TH19 data catalog covering builders, labs, pets, Helper Hut, Builder Base, and Goblin helpers
+      - Calculates real finish times for stacked boosts (Builder Potion + Builder Bite, Research Potion + Study Soup, Clock Tower) and matches pasted villages by #TAG
+      - Added Daylight and Dark themes with custom Canvas progress bars, drag-to-reorder accounts, looping village pager, and a centered tablet layout
+      - Schedules exact AlarmManager alerts (restored after reboot) plus a home screen widget with live Chronometer timers, free-slot counts, and boost status
     `,
-    skills: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "Git"],
+    skills: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "CI/CD", "Git"],
     githubLink: "https://github.com/asiradnan/coc-upgrade-tracker",
+    liveLink: "https://coc-upgrade-tracker.asiradnan.com",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.cocupgradetracker",
-    image: "/projects/coc_upgrade_tracker_detail.webp",
+    image: "/projects/coc_upgrade_tracker_promo.webp",
     images: [
+      "/projects/coc_upgrade_tracker_promo.webp",
       "/projects/coc_upgrade_tracker_detail.webp",
-      "/projects/coc_upgrade_tracker_home.webp"
+      "/projects/coc_upgrade_tracker_detail_dark.webp",
+      "/projects/coc_upgrade_tracker_home.webp",
+      "/projects/coc_upgrade_tracker_home_dark.webp"
     ],
     status: "Completed",
     duration: "2 months",
     category: "Android",
-    motivation: "Built to keep builders and laboratories running without downtime across multiple Clash of Clans villages while staying 100% offline and privacy-first.",
-    result: "Published on Google Play Store with multi-village clipboard tag matching, reboot-persistent exact upgrade notifications, and an interactive home screen widget."
+    motivation: "Wanted a fast, offline way to check when builders and labs finish across multiple accounts without logging into the game every time.",
+    result: "Published on Google Play Store and now I don't have to log into the game every time I just want to check on my builders or labs."
   },
   {
     id: 18,

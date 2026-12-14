@@ -3,7 +3,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Code2, Lightbulb, Trophy, ExternalLink, Github, ArrowLeft, ArrowRight
+  Code2, Lightbulb, Trophy, ExternalLink, Github, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/components/ThemeContext';
@@ -63,6 +63,49 @@ const ProjectDetailPage = ({ project }) => {
   const galleryImages = project.images?.length ? project.images : (project.image ? [project.image] : []);
   const [activeImageIndex, setActiveImageIndex] = React.useState(0);
   const currentImage = galleryImages[activeImageIndex] || project.image;
+  const hasMultipleImages = galleryImages.length > 1;
+  const pointerStartX = React.useRef(null);
+  const thumbRefs = React.useRef([]);
+
+  const goPrevImage = React.useCallback(() => {
+    setActiveImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
+  }, [galleryImages.length]);
+
+  const goNextImage = React.useCallback(() => {
+    setActiveImageIndex((prev) => (prev + 1) % galleryImages.length);
+  }, [galleryImages.length]);
+
+  React.useEffect(() => {
+    if (!hasMultipleImages) return;
+    const onKeyDown = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft') goPrevImage();
+      if (e.key === 'ArrowRight') goNextImage();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hasMultipleImages, goPrevImage, goNextImage]);
+
+  React.useEffect(() => {
+    const el = thumbRefs.current[activeImageIndex];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    }
+  }, [activeImageIndex]);
+
+  const handlePointerDown = (e) => {
+    if (!hasMultipleImages) return;
+    pointerStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e) => {
+    if (!hasMultipleImages || pointerStartX.current === null) return;
+    const dx = e.clientX - pointerStartX.current;
+    pointerStartX.current = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx < 0) goNextImage();
+    else goPrevImage();
+  };
 
   const currentIndex = projectsData.findIndex((p) => p.id === project.id);
   const prevProject = currentIndex > 0 ? projectsData[currentIndex - 1] : null;
@@ -99,7 +142,7 @@ const ProjectDetailPage = ({ project }) => {
         </motion.div>
 
         {/* Header */}
-        <motion.div className="mb-10 flex flex-col md:flex-row md:justify-between md:items-start gap-6" variants={fadeUp} initial="hidden" animate="visible" custom={1}>
+        <motion.div className="mb-10 flex flex-col gap-6" variants={fadeUp} initial="hidden" animate="visible" custom={1}>
           <div>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight">
               {project.name}
@@ -109,16 +152,21 @@ const ProjectDetailPage = ({ project }) => {
             </p>
           </div>
 
-          {/* Action Buttons: Primary (Live Site / Play Store) + Secondary (Source Code) */}
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0 mt-2 md:mt-0">
-            {project.liveLink && (
-              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className={primaryBtnClass}>
-                <ExternalLink size={18} /> Live Site
-              </a>
-            )}
+          {/* Action Buttons: single primary CTA + secondary links */}
+          <div className="flex flex-wrap items-center gap-3">
             {project.playStoreLink && (
               <a href={project.playStoreLink} target="_blank" rel="noopener noreferrer" className={primaryBtnClass}>
                 <PlayStoreIcon className="w-[18px] h-[18px]" /> Play Store
+              </a>
+            )}
+            {project.liveLink && (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
+              >
+                <ExternalLink size={18} /> {project.playStoreLink ? 'Website' : 'Live Site'}
               </a>
             )}
             {project.githubLink && (
@@ -144,7 +192,12 @@ const ProjectDetailPage = ({ project }) => {
             custom={2}
           >
             <div
-              className={`relative aspect-video w-full rounded-2xl overflow-hidden border shadow-lg ${
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={() => { pointerStartX.current = null; }}
+              className={`group relative aspect-video w-full rounded-2xl overflow-hidden border shadow-lg touch-pan-y select-none ${
+                hasMultipleImages ? 'cursor-grab active:cursor-grabbing' : ''
+              } ${
                 isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-gray-50'
               }`}
             >
@@ -154,18 +207,62 @@ const ProjectDetailPage = ({ project }) => {
                 fill
                 priority
                 fetchPriority="high"
-                className="object-contain"
+                draggable={false}
+                className="object-contain pointer-events-none"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
+
+              {hasMultipleImages && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); goPrevImage(); }}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label="Previous screenshot"
+                    className={`absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-2.5 rounded-full border backdrop-blur-sm transition-all duration-200 ${
+                      isDark
+                        ? 'bg-black/60 hover:bg-black/80 border-white/15 text-white'
+                        : 'bg-white/85 hover:bg-white border-gray-300 text-gray-900 shadow-sm'
+                    }`}
+                  >
+                    <ChevronLeft size={22} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); goNextImage(); }}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label="Next screenshot"
+                    className={`absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-2.5 rounded-full border backdrop-blur-sm transition-all duration-200 ${
+                      isDark
+                        ? 'bg-black/60 hover:bg-black/80 border-white/15 text-white'
+                        : 'bg-white/85 hover:bg-white border-gray-300 text-gray-900 shadow-sm'
+                    }`}
+                  >
+                    <ChevronRight size={22} />
+                  </button>
+
+                  <div
+                    className={`absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums backdrop-blur-sm ${
+                      isDark
+                        ? 'bg-black/65 text-gray-200 border border-white/10'
+                        : 'bg-white/85 text-gray-800 border border-gray-300/80 shadow-sm'
+                    }`}
+                  >
+                    {activeImageIndex + 1} / {galleryImages.length}
+                  </div>
+                </>
+              )}
             </div>
 
-            {galleryImages.length > 1 && (
-              <div className="mt-4 flex items-center justify-center gap-3 overflow-x-auto py-1">
+            {hasMultipleImages && (
+              <div className="mt-4 flex items-center justify-start md:justify-center gap-3 overflow-x-auto py-1 px-1">
                 {galleryImages.map((imgSrc, idx) => {
                   const isSelected = idx === activeImageIndex;
                   return (
                     <button
                       key={imgSrc}
+                      ref={(el) => { thumbRefs.current[idx] = el; }}
                       type="button"
                       onClick={() => setActiveImageIndex(idx)}
                       aria-label={`View screenshot ${idx + 1} of ${project.name}`}
