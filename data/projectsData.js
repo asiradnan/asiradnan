@@ -1,5 +1,37 @@
 export const projectsData = [
   {
+    id: 20,
+    name: "Digiteracy",
+    shortDescription: "Digital literacy community app on Android with instructor-led lessons, polls, leaderboards, push notifications, and a Django REST backend.",
+    fullDescription:
+      `
+      - Built the native Android app in Kotlin and Jetpack Compose with Material 3 light/dark themes and phone/tablet layouts
+      - Added verified Instructor and learner roles, a community feed with posts, reactions, comments, polls, and photo/video playback via Media3 ExoPlayer
+      - Built weekly, monthly, and all-time leaderboards with points tracking, Google Sign-In (Credential Manager), and Firebase Cloud Messaging push alerts
+      - Developed the Django REST Framework + PostgreSQL backend with SimpleJWT auth, cloud media storage, Resend emails, OpenAPI docs, and public API endpoints
+      - Built the static web companion at digiteracy.net for public leaderboards, verified instructors, deep links, and Play Store compliance pages
+    `,
+    skills: [
+      "Android", "Kotlin", "Jetpack Compose", "Django REST Framework",
+      "PostgreSQL", "Firebase", "REST APIs", "Docker", "Git"
+    ],
+    liveLink: "https://digiteracy.net",
+    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.digiteracy",
+    image: "/projects/digiteracy_feature.webp",
+    images: [
+      "/projects/digiteracy_feature.webp",
+      "/projects/digiteracy_feed.webp",
+      "/projects/digiteracy_leaderboard.webp",
+      "/projects/digiteracy_profile.webp",
+      "/projects/digiteracy_composer.webp"
+    ],
+    status: "Completed",
+    duration: "4 months",
+    category: "Android",
+    motivation: "Built for a faculty mentor's community initiative to give people one focused place to learn practical online safety and digital literacy from verified instructors.",
+    result: "Published on Google Play Store and live at digiteracy.net so instructors can run lessons, polls, and community discussions in one place."
+  },
+  {
     id: 1,
     name: "PulseCampus",
     shortDescription: "Modern college management web app with role-based access, clubs, forums, and announcements.",

@@ -65,7 +65,9 @@ const ProjectDetailPage = ({ project }) => {
   const currentImage = galleryImages[activeImageIndex] || project.image;
   const hasMultipleImages = galleryImages.length > 1;
   const pointerStartX = React.useRef(null);
+  const thumbContainerRef = React.useRef(null);
   const thumbRefs = React.useRef([]);
+  const isFirstRender = React.useRef(true);
 
   const goPrevImage = React.useCallback(() => {
     setActiveImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
@@ -87,9 +89,15 @@ const ProjectDetailPage = ({ project }) => {
   }, [hasMultipleImages, goPrevImage, goNextImage]);
 
   React.useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const container = thumbContainerRef.current;
     const el = thumbRefs.current[activeImageIndex];
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    if (container && el) {
+      const targetLeft = el.offsetLeft - (container.clientWidth - el.clientWidth) / 2;
+      container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     }
   }, [activeImageIndex]);
 
@@ -256,7 +264,10 @@ const ProjectDetailPage = ({ project }) => {
             </div>
 
             {hasMultipleImages && (
-              <div className="mt-4 flex items-center justify-start md:justify-center gap-3 overflow-x-auto py-1 px-1">
+              <div
+                ref={thumbContainerRef}
+                className="mt-4 flex items-center justify-start md:justify-center gap-3 overflow-x-auto py-1 px-1"
+              >
                 {galleryImages.map((imgSrc, idx) => {
                   const isSelected = idx === activeImageIndex;
                   return (
