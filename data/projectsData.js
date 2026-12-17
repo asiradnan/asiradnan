@@ -85,27 +85,35 @@ export const projectsData = [
   {
     id: 16,
     name: "Asir Tasks (Android)",
-    shortDescription: "Offline-first Android task manager with 4-phase WorkManager sync, Room DB, and exact alarm reminders.",
+    shortDescription: "Offline-first Android task app with Room + WorkManager sync, grouped due-date sections, actionable reminders, and Light/OLED Dark themes.",
     fullDescription:
       `
-      - Architected an offline-first Android client in Kotlin and Jetpack Compose (Material 3) following MVVM and Repository patterns
-      - Built a 4-phase WorkManager background sync engine with Last-Write-Wins conflict resolution, soft-delete propagation, and atomic Room database transactions
-      - Implemented a thread-safe OkHttp Authenticator with Retrofit and Jetpack DataStore for automatic JWT access/refresh token rotation
-      - Engineered exact task reminders via AlarmManager (setExactAndAllowWhileIdle) paired with a BOOT_COMPLETED BroadcastReceiver to restore alarms after device reboot
-      - Added reactive Flow-based network connectivity monitoring and live sync status indicators across light and dark themes
+      - Built an offline-first Android client in Kotlin and Jetpack Compose that saves tasks locally in Room and syncs in the background with my Django REST backend via WorkManager
+      - Groups tasks automatically into Overdue, Today, Tomorrow, Upcoming, No date, and Completed, with inline search, swipe-to-complete, instant undo, and a one-tap Quick-Add bottom sheet
+      - Added exact-alarm reminders with Mark Done and Snooze 15m notification actions, deep links, and automatic restore after device reboots
+      - Secured JWT tokens using Android Keystore (AES-256-GCM) with an OkHttp authenticator for automatic token refresh
+      - Supports crisp Light and pure OLED Dark themes plus adaptive layouts for 7-inch and 10-inch tablets
     `,
     skills: [
       "Android", "Kotlin", "Jetpack Compose", "Room Database",
       "WorkManager", "Retrofit", "Jetpack DataStore", "MVVM", "REST APIs", "Git"
     ],
     githubLink: "https://github.com/asiradnan/tasks-android/",
+    liveLink: "https://tasks.asiradnan.com",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
-    image: "/projects/asirtasks-android.webp",
+    image: "/projects/asirtasks_android_promo.webp",
+    images: [
+      "/projects/asirtasks_android_promo.webp",
+      "/projects/asirtasks_android_home_light.webp",
+      "/projects/asirtasks_android_home_dark.webp",
+      "/projects/asirtasks_android_edit_light.webp",
+      "/projects/asirtasks_android_timepicker_dark.webp"
+    ],
     status: "Completed",
     duration: "3 months",
     category: "Android",
-    motivation: "Designed to provide instant, reliable mobile task management that works 100% offline while automatically reconciling changes with the web platform once connectivity returns.",
-    result: "Published on Google Play Store featuring conflict-free offline synchronization, automatic JWT token refresh, and reboot-persistent alarm notifications."
+    motivation: "Wanted a fast, distraction-free task app I can use offline on my phone that still stays in sync with the web app.",
+    result: "Published on Google Play Store and used daily alongside the web version to manage tasks and reminders across devices."
   },
   {
     id: 3,
