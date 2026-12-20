@@ -60,14 +60,14 @@ export const projectsData = [
   {
     id: 2,
     name: "Asir Tasks (Web)",
-    shortDescription: "Cross-platform task management web app with real-time Android sync, reminders, and JWT auth.",
+    shortDescription: "Cross-platform task web app with Android sync, grouped due-date sections, in-browser reminders, and Light/Dark themes.",
     fullDescription:
       `
-      - Built the web client for Asir Tasks using Next.js 15, React 19, Tailwind CSS, and Radix UI primitives
-      - Powered by a shared Django REST Framework and PostgreSQL backend with SimpleJWT authentication and OpenAPI (Swagger) documentation
-      - Implemented full task lifecycle management with due date/time pickers, chronological sorting, and separate active/completed views
-      - Synchronizes tasks seamlessly across the web dashboard and the native Android client
-      - Added browser pop-up and audio reminder notifications for upcoming tasks along with persistent light/dark themes
+      - Built the web client for Asir Tasks using Next.js 15 (static export), React 19, Tailwind CSS, and Radix UI primitives
+      - Connects to a shared Django REST Framework and PostgreSQL backend using cross-subdomain SSO session and CSRF cookie auth via accounts.asiradnan.com
+      - Organizes active tasks automatically into Overdue, Today, Tomorrow, Upcoming, and No date sections alongside a collapsible Completed list, inline search, and a Quick-Add bar with date/time shortcuts
+      - Shares live task state with the native Android app, using optimistic completion toggles with Undo toasts and automatic refresh on tab focus
+      - Includes deduplicated pop-up and audio reminder alerts with a 2-minute background-tab grace window, plus Light, Dark, and System themes
     `,
     skills: [
       "Next.js", "React", "Tailwind CSS", "Django REST Framework",
@@ -75,12 +75,17 @@ export const projectsData = [
     ],
     githubLink: "https://github.com/asiradnan/tasks",
     liveLink: "https://tasks.asiradnan.com",
+    playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
     image: "/projects/asirtasks.webp",
+    images: [
+      "/projects/asirtasks.webp",
+      "/projects/asirtasks_dark.webp"
+    ],
     status: "Completed",
     duration: "3 months",
     category: "Full Stack",
-    motivation: "Wanted a fast, self-hosted Google Tasks alternative that shares data seamlessly between a modern web dashboard and a native offline-first Android app.",
-    result: "Deployed a cross-platform task management web application synchronized with a shared Django REST Framework API and PostgreSQL database."
+    motivation: "Wanted a fast, self-hosted Google Tasks alternative that keeps tasks and reminders in sync between a web client and a native offline-first Android app.",
+    result: "Deployed a static Next.js web client at tasks.asiradnan.com sharing a live Django REST Framework API and PostgreSQL database with the published Android app."
   },
   {
     id: 16,
