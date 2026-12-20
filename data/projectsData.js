@@ -302,25 +302,33 @@ export const projectsData = [
   },
   {
     id: 10,
-    name: "Tasbih Counter (Android)",
-    shortDescription: "Privacy-first offline digital tasbih counter with left-hand mode, haptics, and 33-count cycle progress.",
+    name: "Tasbiha (Android)",
+    shortDescription: "Offline zero-permission digital dhikr counter with custom targets, daily history, 7 languages with RTL, and left/right-hand layouts.",
     fullDescription:
       `
-      - Built a privacy-first, 100% offline digital Tasbih counter using Kotlin, Jetpack Compose, and Material 3 with zero permissions or data collection
-      - Designed an ergonomic Left-Hand / Right-Hand mode that dynamically mirrors primary increment and decrement thumb controls for one-handed use
-      - Implemented preset Dhikr modes with an animated 33-count progress indicator, haptic feedback cues on milestone counts, and soft audio completion alerts via MediaPlayer
-      - Crafted directional vertical slide counter animations (AnimatedContent) and tactile button scale micro-interactions
-      - Published on Google Play Store with R8 code minification, resource shrinking, and full debug symbol support
+      - Built a 100% offline digital dhikr counter in Kotlin, Jetpack Compose, and Material 3 with zero Android permissions, no ads, and no tracking
+      - Supports built-in Arabic dhikr presets and unlimited custom presets with configurable targets (33, 34, 99, 100, custom, or unlimited), round tracking, and daily/lifetime activity history persisted in Jetpack DataStore
+      - Adapts to Left-Hand and Right-Hand ergonomics across portrait phones and two-pane landscape/tablet layouts, with volume-key counting, undoable reset, keep-screen-on, and System/Light/Dark themes
+      - Localized in 7 languages (English, Arabic, Bengali, Indonesian, Urdu, Turkish, Malay) with full RTL support, toggleable haptics, and mosque-safe milestone chimes that respect Silent/Vibrate mode
+      - Published on Google Play targeting API 37 with 16 KB page alignment, Material You monochrome icons, R8 minification, unit and Compose UI tests, and GitHub Actions CI
     `,
-    skills: ["Kotlin", "Jetpack Compose", "Android", "Git"],
+    skills: ["Kotlin", "Jetpack Compose", "Android", "Jetpack DataStore", "MVVM", "Git"],
     githubLink: "https://github.com/asiradnan/Tasbih-Counter",
+    liveLink: "https://tasbiha.asiradnan.com",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.tasbihcounter",
-    image: "/projects/tasbihcounter.webp",
+    image: "/projects/tasbiha_promo.webp",
+    images: [
+      "/projects/tasbiha_promo.webp",
+      "/projects/tasbiha_light_right.webp",
+      "/projects/tasbiha_light_left.webp",
+      "/projects/tasbiha_dark_right.webp",
+      "/projects/tasbiha_dark_history.webp"
+    ],
     status: "Completed",
     duration: "1 month",
     category: "Android",
-    motivation: "Wanted a distraction-free, completely private digital tasbih app with thoughtful one-handed ergonomics and subtle haptic/audio feedback.",
-    result: "Published on Google Play Store with zero permissions required, left/right-hand layouts, and 33-count cycle tracking."
+    motivation: "Wanted a distraction-free, private offline dhikr counter with comfortable one-handed ergonomics, custom targets, and multilingual support.",
+    result: "Published on Google Play Store with zero permissions required, 7-language RTL localization, daily history tracking, and adaptive phone/tablet layouts."
   },
   {
     id: 7,
