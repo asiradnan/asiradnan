@@ -3,7 +3,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Code2, Lightbulb, Trophy, ExternalLink, Github, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight
+  Code2, Lightbulb, Trophy, ExternalLink, Github, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Play
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/components/ThemeContext';
@@ -27,6 +27,17 @@ const fadeUp = {
   })
 };
 
+const renderInlineBold = (text, isDark) =>
+  text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={idx} className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+
 const renderDescription = (text, isDark) => {
   const trimmed = text.trim();
   const lines = trimmed.split('\n').map(l => l.trim()).filter(l => l.length > 0);
@@ -41,7 +52,7 @@ const renderDescription = (text, isDark) => {
           return (
             <li key={i} className="flex items-start gap-3">
               <span className={`mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0 ${isDark ? 'bg-blue-400' : 'bg-blue-500'}`} />
-              <span>{content}</span>
+              <span>{renderInlineBold(content, isDark)}</span>
             </li>
           );
         })}
@@ -58,16 +69,31 @@ const renderDescription = (text, isDark) => {
   );
 };
 
+const getYouTubeId = (url) => {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+};
+
 const ProjectDetailPage = ({ project }) => {
   const { isDark } = useTheme();
   const galleryImages = project.images?.length ? project.images : (project.image ? [project.image] : []);
+  const youtubeId = getYouTubeId(project.videoUrl);
   const [activeImageIndex, setActiveImageIndex] = React.useState(0);
+  const [isPlayingVideo, setIsPlayingVideo] = React.useState(false);
   const currentImage = galleryImages[activeImageIndex] || project.image;
   const hasMultipleImages = galleryImages.length > 1;
+  const isVideoSlide = Boolean(youtubeId) && activeImageIndex === 0;
   const pointerStartX = React.useRef(null);
   const thumbContainerRef = React.useRef(null);
   const thumbRefs = React.useRef([]);
   const isFirstRender = React.useRef(true);
+
+  React.useEffect(() => {
+    setIsPlayingVideo(false);
+  }, [activeImageIndex, project.id]);
 
   const goPrevImage = React.useCallback(() => {
     setActiveImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
@@ -102,12 +128,12 @@ const ProjectDetailPage = ({ project }) => {
   }, [activeImageIndex]);
 
   const handlePointerDown = (e) => {
-    if (!hasMultipleImages) return;
+    if (!hasMultipleImages || isPlayingVideo) return;
     pointerStartX.current = e.clientX;
   };
 
   const handlePointerUp = (e) => {
-    if (!hasMultipleImages || pointerStartX.current === null) return;
+    if (!hasMultipleImages || isPlayingVideo || pointerStartX.current === null) return;
     const dx = e.clientX - pointerStartX.current;
     pointerStartX.current = null;
     if (Math.abs(dx) < 40) return;
@@ -204,21 +230,50 @@ const ProjectDetailPage = ({ project }) => {
               onPointerUp={handlePointerUp}
               onPointerCancel={() => { pointerStartX.current = null; }}
               className={`group relative aspect-video w-full rounded-2xl overflow-hidden border shadow-lg touch-pan-y select-none ${
-                hasMultipleImages ? 'cursor-grab active:cursor-grabbing' : ''
+                hasMultipleImages && !isPlayingVideo ? 'cursor-grab active:cursor-grabbing' : ''
               } ${
                 isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-gray-50'
               }`}
             >
-              <Image
-                src={currentImage}
-                alt={`Screenshot ${activeImageIndex + 1} of ${project.name} — ${project.category}`}
-                fill
-                priority
-                fetchPriority="high"
-                draggable={false}
-                className="object-contain pointer-events-none"
-                sizes="(max-width: 1024px) 100vw, 1024px"
-              />
+              {isVideoSlide && isPlayingVideo ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                  title={`${project.name} promo video`}
+                  className="absolute inset-0 h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <>
+                  <Image
+                    src={currentImage}
+                    alt={`Screenshot ${activeImageIndex + 1} of ${project.name} — ${project.category}`}
+                    fill
+                    priority
+                    fetchPriority="high"
+                    draggable={false}
+                    className="object-contain pointer-events-none"
+                    sizes="(max-width: 1024px) 100vw, 1024px"
+                  />
+
+                  {isVideoSlide && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setIsPlayingVideo(true);
+                      }}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      aria-label={`Play ${project.name} promo video`}
+                      className="group/play absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-gray-950/85 hover:bg-gray-950 text-white shadow-xl ring-1 ring-white/20 backdrop-blur-sm transition-all duration-200 hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    >
+                      <Play size={18} className="fill-current" />
+                      <span className="text-sm font-semibold tracking-tight">Watch Promo</span>
+                    </button>
+                  )}
+                </>
+              )}
 
               {hasMultipleImages && (
                 <>
@@ -250,15 +305,17 @@ const ProjectDetailPage = ({ project }) => {
                     <ChevronRight size={22} />
                   </button>
 
-                  <div
-                    className={`absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums backdrop-blur-sm ${
-                      isDark
-                        ? 'bg-black/65 text-gray-200 border border-white/10'
-                        : 'bg-white/85 text-gray-800 border border-gray-300/80 shadow-sm'
-                    }`}
-                  >
-                    {activeImageIndex + 1} / {galleryImages.length}
-                  </div>
+                  {!isPlayingVideo && (
+                    <div
+                      className={`absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums backdrop-blur-sm ${
+                        isDark
+                          ? 'bg-black/65 text-gray-200 border border-white/10'
+                          : 'bg-white/85 text-gray-800 border border-gray-300/80 shadow-sm'
+                      }`}
+                    >
+                      {activeImageIndex + 1} / {galleryImages.length}
+                    </div>
+                  )}
                 </>
               )}
             </div>
@@ -293,6 +350,16 @@ const ProjectDetailPage = ({ project }) => {
                         className="object-contain p-1"
                         sizes="144px"
                       />
+                      {idx === 0 && youtubeId && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 flex items-center justify-center bg-black/20"
+                        >
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950/85 text-white ring-1 ring-white/25 shadow">
+                            <Play size={13} className="fill-current ml-0.5" />
+                          </span>
+                        </span>
+                      )}
                     </button>
                   );
                 })}

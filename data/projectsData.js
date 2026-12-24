@@ -90,14 +90,14 @@ export const projectsData = [
   {
     id: 16,
     name: "Asir Tasks (Android)",
-    shortDescription: "Offline-first Android task app with Room + WorkManager sync, grouped due-date sections, actionable reminders, and Light/OLED Dark themes.",
+    shortDescription: "Offline-first Android task app with Room + WorkManager sync, grouped due-date sections, actionable reminders and Light/Dark (OLED) themes.",
     fullDescription:
       `
-      - Built an offline-first Android client in Kotlin and Jetpack Compose that saves tasks locally in Room and syncs in the background with my Django REST backend via WorkManager
-      - Groups tasks automatically into Overdue, Today, Tomorrow, Upcoming, No date, and Completed, with inline search, swipe-to-complete, instant undo, and a one-tap Quick-Add bottom sheet
-      - Added exact-alarm reminders with Mark Done and Snooze 15m notification actions, deep links, and automatic restore after device reboots
-      - Secured JWT tokens using Android Keystore (AES-256-GCM) with an OkHttp authenticator for automatic token refresh
-      - Supports crisp Light and pure OLED Dark themes plus adaptive layouts for 7-inch and 10-inch tablets
+      - **Offline-first sync:** Create, edit, and complete tasks offline in Room, then sync automatically in the foreground and background when connectivity returns.
+      - **Quick task capture:** One-tap Quick-Add bottom sheet with Today/Tomorrow shortcuts, inline search, swipe-to-complete gestures, and instant undo.
+      - **Grouped task sections:** Organizes items automatically into Overdue, Today, Tomorrow, Upcoming, No Date, and Completed.
+      - **Actionable reminders:** Exact-alarm notifications with inline **Mark Done** and **Snooze 15m** actions, deep links, and persistence across device reboots.
+      - **Light & OLED dark themes:** Crisp light theme and pure OLED dark mode with adaptive layouts for 7-inch and 10-inch tablets.
     `,
     skills: [
       "Android", "Kotlin", "Jetpack Compose", "Room Database",
@@ -106,6 +106,7 @@ export const projectsData = [
     githubLink: "https://github.com/asiradnan/tasks-android/",
     liveLink: "https://tasks.asiradnan.com",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
+    videoUrl: "https://youtu.be/2zTL-RYFmWQ",
     image: "/projects/asirtasks_android_promo.webp",
     images: [
       "/projects/asirtasks_android_promo.webp",
@@ -117,8 +118,8 @@ export const projectsData = [
     status: "Completed",
     duration: "3 months",
     category: "Android",
-    motivation: "Wanted a fast, distraction-free task app I can use offline on my phone that still stays in sync with the web app.",
-    result: "Published on Google Play Store and used daily alongside the web version to manage tasks and reminders across devices."
+    motivation: "I was using Google Tasks regularly and wanted to build my own to-do list app that works as well as Google Tasks, but is more lightweight.",
+    result: "Published on the Google Play Store and it replaced Google Tasks for me. I use it daily alongside the web version of it."
   },
   {
     id: 3,
