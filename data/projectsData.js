@@ -321,16 +321,17 @@ export const projectsData = [
     shortDescription: "Offline zero-permission digital dhikr counter with custom targets, daily history, 7 languages with RTL, and left/right-hand layouts.",
     fullDescription:
       `
-      - Built a 100% offline digital dhikr counter in Kotlin, Jetpack Compose, and Material 3 with zero Android permissions, no ads, and no tracking
-      - Supports built-in Arabic dhikr presets and unlimited custom presets with configurable targets (33, 34, 99, 100, custom, or unlimited), round tracking, and daily/lifetime activity history persisted in Jetpack DataStore
-      - Adapts to Left-Hand and Right-Hand ergonomics across portrait phones and two-pane landscape/tablet layouts, with volume-key counting, undoable reset, keep-screen-on, and System/Light/Dark themes
-      - Localized in 7 languages (English, Arabic, Bengali, Indonesian, Urdu, Turkish, Malay) with full RTL support, toggleable haptics, and mosque-safe milestone chimes that respect Silent/Vibrate mode
-      - Published on Google Play targeting API 37 with 16 KB page alignment, Material You monochrome icons, R8 minification, unit and Compose UI tests, and GitHub Actions CI
+      - **One-tap counting & undoable reset:** Large primary increment button, decrement control, volume-key counting, and Reset Counter with an instant Undo snackbar.
+      - **Built-in & custom dhikr presets:** Includes General, SubhanAllah, Alhamdulillah, and AllahuAkbar with Arabic script, per-dhikr saved counts, and round tracking, plus unlimited custom presets (\`33\`, \`34\`, \`99\`, \`100\`, custom, or no limit).
+      - **Daily & lifetime history:** Tracks today's count, lifetime total, and recent daily activity completely offline.
+      - **Left-hand & adaptive layouts:** Mirrors thumb controls in both portrait and two-pane landscape/tablet layouts, paired with System, Light, and Dark themes.
+      - **Multilingual & mosque-safe feedback:** Localized across 7 languages (English, Arabic, Bengali, Indonesian, Urdu, Turkish, Malay) with full RTL support, toggleable haptics, keep-screen-on, and milestone chimes that respect Silent/Vibrate mode.
     `,
     skills: ["Kotlin", "Jetpack Compose", "Android", "Jetpack DataStore", "MVVM", "Git"],
     githubLink: "https://github.com/asiradnan/Tasbih-Counter",
     liveLink: "https://tasbiha.asiradnan.com",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.tasbihcounter",
+    videoUrl: "https://youtu.be/2vl8fXiUFC4",
     image: "/projects/tasbiha_promo.webp",
     images: [
       "/projects/tasbiha_promo.webp",
@@ -342,8 +343,8 @@ export const projectsData = [
     status: "Completed",
     duration: "1 month",
     category: "Android",
-    motivation: "Wanted a distraction-free, private offline dhikr counter with comfortable one-handed ergonomics, custom targets, and multilingual support.",
-    result: "Published on Google Play Store with zero permissions required, 7-language RTL localization, daily history tracking, and adaptive phone/tablet layouts."
+    motivation: "I was learning Jetpack Compose and wanted to practice by building a real app. A clean and simple tasbih counter app felt like the best to start with.",
+    result: "What started as a practice project grew into a full Google Play release with zero permissions, 7 languages, left/right-hand layouts, and daily history."
   },
   {
     id: 7,
