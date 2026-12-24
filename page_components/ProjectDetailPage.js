@@ -46,12 +46,12 @@ const renderDescription = (text, isDark) => {
 
   if (hasBullets) {
     return (
-      <ul className={`space-y-3 text-lg leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+      <ul className={`space-y-2.5 text-base sm:text-[17px] leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
         {lines.map((line, i) => {
           const content = line.startsWith('- ') ? line.slice(2) : line;
           return (
             <li key={i} className="flex items-start gap-3">
-              <span className={`mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0 ${isDark ? 'bg-blue-400' : 'bg-blue-500'}`} />
+              <span className={`mt-2 h-1.5 w-1.5 rounded-full flex-shrink-0 ${isDark ? 'bg-blue-400' : 'bg-blue-500'}`} />
               <span>{renderInlineBold(content, isDark)}</span>
             </li>
           );
@@ -61,7 +61,7 @@ const renderDescription = (text, isDark) => {
   }
 
   return (
-    <div className={`space-y-5 text-lg leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+    <div className={`space-y-4 text-base sm:text-[17px] leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
       {lines.map((line, i) => (
         <p key={i}>{line}</p>
       ))}
@@ -148,243 +148,252 @@ const ProjectDetailPage = ({ project }) => {
       ? projectsData[currentIndex + 1]
       : null;
 
-  const primaryBtnClass = `flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors duration-200 ${
+  const primaryBtnClass = `flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors duration-200 ${
     isDark
       ? 'bg-white hover:bg-gray-200 text-black'
       : 'bg-gray-900 hover:bg-gray-800 text-white'
   }`;
 
-  const secondaryBtnClass = `flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm border transition-colors duration-200 ${
+  const secondaryBtnClass = `flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm border transition-colors duration-200 ${
     isDark
       ? 'border-gray-700 bg-gray-900/60 hover:bg-gray-800 hover:border-gray-600 text-gray-200'
       : 'border-gray-300 bg-white hover:bg-gray-100 text-gray-800'
   }`;
 
   return (
-    <div className={`min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 bg-transparent ${isDark ? 'text-white' : 'text-gray-900'}`}>
-      <div className="max-w-5xl mx-auto">
+    <div className={`min-h-screen pt-20 pb-16 px-4 sm:px-6 lg:px-8 bg-transparent ${isDark ? 'text-white' : 'text-gray-900'}`}>
+      <div className="max-w-6xl mx-auto">
 
         {/* Navigation */}
         <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}>
           <Link
             href="/projects"
-            className={`inline-flex items-center gap-2 mb-10 font-semibold transition-colors duration-200 ${isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
+            className={`inline-flex items-center gap-2 mb-6 text-sm font-semibold transition-colors duration-200 ${isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'}`}
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={18} />
             Back to Projects
           </Link>
         </motion.div>
 
-        {/* Header */}
-        <motion.div className="mb-10 flex flex-col gap-6" variants={fadeUp} initial="hidden" animate="visible" custom={1}>
-          <div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight">
-              {project.name}
-            </h1>
-            <p className={`text-lg md:text-xl max-w-3xl leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-              {project.shortDescription}
-            </p>
-          </div>
-
-          {/* Action Buttons: single primary CTA + secondary links */}
-          <div className="flex flex-wrap items-center gap-3">
-            {project.playStoreLink && (
-              <a href={project.playStoreLink} target="_blank" rel="noopener noreferrer" className={primaryBtnClass}>
-                <PlayStoreIcon className="w-[18px] h-[18px]" /> Play Store
-              </a>
-            )}
-            {project.liveLink && (
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
-              >
-                <ExternalLink size={18} /> {project.playStoreLink ? 'Website' : 'Live Site'}
-              </a>
-            )}
-            {project.githubLink && (
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={project.liveLink || project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
-              >
-                <Github size={18} /> Source Code
-              </a>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Main Image & Optional Screenshot Gallery */}
-        {currentImage && (
+        {/* Hero: Side-by-side Header + Media Gallery on desktop */}
+        <div className={`grid gap-8 lg:gap-10 items-center mb-10 lg:mb-12 ${currentImage ? 'lg:grid-cols-12' : ''}`}>
+          {/* Header (Left Col) */}
           <motion.div
-            className="mb-16"
+            className={`flex flex-col gap-5 ${currentImage ? 'lg:col-span-5' : ''} ${hasMultipleImages ? 'lg:-mt-6' : ''}`}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            custom={2}
+            custom={1}
           >
-            <div
-              onPointerDown={handlePointerDown}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={() => { pointerStartX.current = null; }}
-              className={`group relative aspect-video w-full rounded-2xl overflow-hidden border shadow-lg touch-pan-y select-none ${
-                hasMultipleImages && !isPlayingVideo ? 'cursor-grab active:cursor-grabbing' : ''
-              } ${
-                isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-gray-50'
-              }`}
-            >
-              {isVideoSlide && isPlayingVideo ? (
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
-                  title={`${project.name} promo video`}
-                  className="absolute inset-0 h-full w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              ) : (
-                <>
-                  <Image
-                    src={currentImage}
-                    alt={`Screenshot ${activeImageIndex + 1} of ${project.name} — ${project.category}`}
-                    fill
-                    priority
-                    fetchPriority="high"
-                    draggable={false}
-                    className="object-contain pointer-events-none"
-                    sizes="(max-width: 1024px) 100vw, 1024px"
-                  />
-
-                  {isVideoSlide && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setIsPlayingVideo(true);
-                      }}
-                      onPointerDown={(e) => e.stopPropagation()}
-                      aria-label={`Play ${project.name} promo video`}
-                      className="group/play absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-gray-950/85 hover:bg-gray-950 text-white shadow-xl ring-1 ring-white/20 backdrop-blur-sm transition-all duration-200 hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
-                      <Play size={18} className="fill-current" />
-                      <span className="text-sm font-semibold tracking-tight">Watch Promo</span>
-                    </button>
-                  )}
-                </>
-              )}
-
-              {hasMultipleImages && (
-                <>
-                  <button
-                    type="button"
-                    onClick={(e) => { e.stopPropagation(); goPrevImage(); }}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    aria-label="Previous screenshot"
-                    className={`absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-2.5 rounded-full border backdrop-blur-sm transition-all duration-200 ${
-                      isDark
-                        ? 'bg-black/60 hover:bg-black/80 border-white/15 text-white'
-                        : 'bg-white/85 hover:bg-white border-gray-300 text-gray-900 shadow-sm'
-                    }`}
-                  >
-                    <ChevronLeft size={22} />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={(e) => { e.stopPropagation(); goNextImage(); }}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    aria-label="Next screenshot"
-                    className={`absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 sm:p-2.5 rounded-full border backdrop-blur-sm transition-all duration-200 ${
-                      isDark
-                        ? 'bg-black/60 hover:bg-black/80 border-white/15 text-white'
-                        : 'bg-white/85 hover:bg-white border-gray-300 text-gray-900 shadow-sm'
-                    }`}
-                  >
-                    <ChevronRight size={22} />
-                  </button>
-
-                  {!isPlayingVideo && (
-                    <div
-                      className={`absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums backdrop-blur-sm ${
-                        isDark
-                          ? 'bg-black/65 text-gray-200 border border-white/10'
-                          : 'bg-white/85 text-gray-800 border border-gray-300/80 shadow-sm'
-                      }`}
-                    >
-                      {activeImageIndex + 1} / {galleryImages.length}
-                    </div>
-                  )}
-                </>
-              )}
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight">
+                {project.name}
+              </h1>
+              <p className={`text-base sm:text-lg leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                {project.shortDescription}
+              </p>
             </div>
 
-            {hasMultipleImages && (
+            {/* Action Buttons: single primary CTA + secondary links */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              {project.playStoreLink && (
+                <a href={project.playStoreLink} target="_blank" rel="noopener noreferrer" className={primaryBtnClass}>
+                  <PlayStoreIcon className="w-[18px] h-[18px]" /> Play Store
+                </a>
+              )}
+              {project.liveLink && (
+                <a
+                  href={project.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
+                >
+                  <ExternalLink size={17} /> {project.playStoreLink ? 'Website' : 'Live Site'}
+                </a>
+              )}
+              {project.githubLink && (
+                <a
+                  href={project.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={project.liveLink || project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
+                >
+                  <Github size={17} /> Source Code
+                </a>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Main Image & Optional Screenshot Gallery (Right Col) */}
+          {currentImage && (
+            <motion.div
+              className="lg:col-span-7"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={2}
+            >
               <div
-                ref={thumbContainerRef}
-                className="mt-4 flex items-center justify-start md:justify-center gap-3 overflow-x-auto py-1 px-1"
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={() => { pointerStartX.current = null; }}
+                className={`group relative aspect-video w-full rounded-2xl overflow-hidden border shadow-lg touch-pan-y select-none ${
+                  hasMultipleImages && !isPlayingVideo ? 'cursor-grab active:cursor-grabbing' : ''
+                } ${
+                  isDark ? 'border-gray-800 bg-gray-900' : 'border-gray-200 bg-gray-50'
+                }`}
               >
-                {galleryImages.map((imgSrc, idx) => {
-                  const isSelected = idx === activeImageIndex;
-                  return (
+                {isVideoSlide && isPlayingVideo ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
+                    title={`${project.name} promo video`}
+                    className="absolute inset-0 h-full w-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ) : (
+                  <>
+                    <Image
+                      src={currentImage}
+                      alt={`Screenshot ${activeImageIndex + 1} of ${project.name} — ${project.category}`}
+                      fill
+                      priority
+                      fetchPriority="high"
+                      draggable={false}
+                      className="object-contain pointer-events-none"
+                      sizes="(max-width: 1024px) 100vw, 660px"
+                    />
+
+                    {isVideoSlide && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsPlayingVideo(true);
+                        }}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        aria-label={`Play ${project.name} promo video`}
+                        className="group/play absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center gap-2 pl-4 pr-5 py-2.5 rounded-full bg-gray-950/85 hover:bg-gray-950 text-white shadow-xl ring-1 ring-white/20 backdrop-blur-sm transition-all duration-200 hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                      >
+                        <Play size={17} className="fill-current" />
+                        <span className="text-sm font-semibold tracking-tight">Watch Promo</span>
+                      </button>
+                    )}
+                  </>
+                )}
+
+                {hasMultipleImages && (
+                  <>
                     <button
-                      key={imgSrc}
-                      ref={(el) => { thumbRefs.current[idx] = el; }}
                       type="button"
-                      onClick={() => setActiveImageIndex(idx)}
-                      aria-label={`View screenshot ${idx + 1} of ${project.name}`}
-                      aria-pressed={isSelected}
-                      className={`relative h-16 w-28 sm:h-20 sm:w-36 rounded-lg overflow-hidden border-2 transition-colors duration-200 shrink-0 ${
-                        isSelected
-                          ? 'border-blue-500'
-                          : isDark
-                            ? 'border-gray-800 bg-gray-900/70 opacity-65 hover:opacity-100 hover:border-gray-700'
-                            : 'border-gray-200 bg-gray-100 opacity-70 hover:opacity-100 hover:border-gray-300'
+                      onClick={(e) => { e.stopPropagation(); goPrevImage(); }}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      aria-label="Previous screenshot"
+                      className={`absolute left-2.5 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full border backdrop-blur-sm transition-all duration-200 ${
+                        isDark
+                          ? 'bg-black/60 hover:bg-black/80 border-white/15 text-white'
+                          : 'bg-white/85 hover:bg-white border-gray-300 text-gray-900 shadow-sm'
                       }`}
                     >
-                      <Image
-                        src={imgSrc}
-                        alt={`${project.name} thumbnail ${idx + 1}`}
-                        fill
-                        className="object-contain p-1"
-                        sizes="144px"
-                      />
-                      {idx === 0 && youtubeId && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 flex items-center justify-center bg-black/20"
-                        >
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950/85 text-white ring-1 ring-white/25 shadow">
-                            <Play size={13} className="fill-current ml-0.5" />
-                          </span>
-                        </span>
-                      )}
+                      <ChevronLeft size={20} />
                     </button>
-                  );
-                })}
-              </div>
-            )}
-          </motion.div>
-        )}
 
-        <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); goNextImage(); }}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      aria-label="Next screenshot"
+                      className={`absolute right-2.5 top-1/2 -translate-y-1/2 z-10 p-1.5 sm:p-2 rounded-full border backdrop-blur-sm transition-all duration-200 ${
+                        isDark
+                          ? 'bg-black/60 hover:bg-black/80 border-white/15 text-white'
+                          : 'bg-white/85 hover:bg-white border-gray-300 text-gray-900 shadow-sm'
+                      }`}
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+
+                    {!isPlayingVideo && (
+                      <div
+                        className={`absolute bottom-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums backdrop-blur-sm ${
+                          isDark
+                            ? 'bg-black/65 text-gray-200 border border-white/10'
+                            : 'bg-white/85 text-gray-800 border border-gray-300/80 shadow-sm'
+                        }`}
+                      >
+                        {activeImageIndex + 1} / {galleryImages.length}
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+
+              {hasMultipleImages && (
+                <div
+                  ref={thumbContainerRef}
+                  className="mt-3 flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto py-1 px-0.5"
+                >
+                  {galleryImages.map((imgSrc, idx) => {
+                    const isSelected = idx === activeImageIndex;
+                    return (
+                      <button
+                        key={imgSrc}
+                        ref={(el) => { thumbRefs.current[idx] = el; }}
+                        type="button"
+                        onClick={() => setActiveImageIndex(idx)}
+                        aria-label={`View screenshot ${idx + 1} of ${project.name}`}
+                        aria-pressed={isSelected}
+                        className={`relative h-12 w-20 sm:h-14 sm:w-24 rounded-lg overflow-hidden border-2 transition-colors duration-200 shrink-0 ${
+                          isSelected
+                            ? 'border-blue-500'
+                            : isDark
+                              ? 'border-gray-800 bg-gray-900/70 opacity-65 hover:opacity-100 hover:border-gray-700'
+                              : 'border-gray-200 bg-gray-100 opacity-70 hover:opacity-100 hover:border-gray-300'
+                        }`}
+                      >
+                        <Image
+                          src={imgSrc}
+                          alt={`${project.name} thumbnail ${idx + 1}`}
+                          fill
+                          className="object-contain p-0.5"
+                          sizes="96px"
+                        />
+                        {idx === 0 && youtubeId && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 flex items-center justify-center bg-black/20"
+                          >
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-950/85 text-white ring-1 ring-white/25 shadow">
+                              <Play size={11} className="fill-current ml-0.5" />
+                            </span>
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </motion.div>
+          )}
+        </div>
+
+        <div className={`pt-10 border-t grid md:grid-cols-3 gap-10 lg:gap-12 ${isDark ? 'border-gray-800/80' : 'border-gray-200/80'}`}>
 
           {/* Main Content (Left Col) */}
-          <div className="md:col-span-2 space-y-12">
+          <div className="md:col-span-2 space-y-9">
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={3}>
-              <h2 className={`text-2xl font-bold mb-6 flex items-center gap-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                <Code2 size={28} className="text-blue-500" /> About the Project
+              <h2 className={`text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2.5 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                <Code2 size={22} className="text-blue-500" /> About the Project
               </h2>
               {renderDescription(project.fullDescription, isDark)}
             </motion.div>
 
             {project.motivation && (
               <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={4}>
-                <h2 className={`text-2xl font-bold mb-6 flex items-center gap-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                  <Lightbulb size={28} className="text-yellow-500" /> Motivation
+                <h2 className={`text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2.5 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  <Lightbulb size={22} className="text-yellow-500" /> Motivation
                 </h2>
-                <p className={`text-lg leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                <p className={`text-base sm:text-[17px] leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                   {project.motivation}
                 </p>
               </motion.div>
@@ -392,10 +401,10 @@ const ProjectDetailPage = ({ project }) => {
 
             {project.result && (
               <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={5}>
-                <h2 className={`text-2xl font-bold mb-6 flex items-center gap-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                  <Trophy size={28} className="text-green-500" /> Result & Impact
+                <h2 className={`text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2.5 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  <Trophy size={22} className="text-green-500" /> Result & Impact
                 </h2>
-                <p className={`text-lg leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                <p className={`text-base sm:text-[17px] leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                   {project.result}
                 </p>
               </motion.div>
@@ -403,25 +412,25 @@ const ProjectDetailPage = ({ project }) => {
           </div>
 
           {/* Sidebar (Right Col) */}
-          <div className="space-y-10">
+          <div className="space-y-8">
             {/* Overview Card */}
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={4}>
-              <h2 className={`text-sm uppercase tracking-wider font-bold mb-5 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>Project Info</h2>
-              <div className="space-y-4">
-                <div className={`pb-4 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-                  <span className={`block text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Category</span>
-                  <span className={`font-semibold text-lg ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.category}</span>
+              <h2 className={`text-xs uppercase tracking-wider font-bold mb-4 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>Project Info</h2>
+              <div className="space-y-3">
+                <div className={`pb-3 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
+                  <span className={`block text-xs mb-0.5 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Category</span>
+                  <span className={`font-semibold text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.category}</span>
                 </div>
                 {project.duration && (
-                  <div className={`pb-4 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-                    <span className={`block text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Timeline</span>
-                    <span className={`font-semibold text-lg ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.duration}</span>
+                  <div className={`pb-3 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
+                    <span className={`block text-xs mb-0.5 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Timeline</span>
+                    <span className={`font-semibold text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.duration}</span>
                   </div>
                 )}
                 {project.status && (
-                  <div className={`pb-4 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
-                    <span className={`block text-sm mb-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Status</span>
-                    <span className={`font-semibold text-lg ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.status}</span>
+                  <div className={`pb-3 border-b ${isDark ? 'border-gray-800' : 'border-gray-200'}`}>
+                    <span className={`block text-xs mb-0.5 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>Status</span>
+                    <span className={`font-semibold text-base ${isDark ? 'text-white' : 'text-gray-900'}`}>{project.status}</span>
                   </div>
                 )}
               </div>
@@ -429,8 +438,8 @@ const ProjectDetailPage = ({ project }) => {
 
             {/* Tech Stack */}
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={5}>
-              <h2 className={`text-sm uppercase tracking-wider font-bold mb-5 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>Technologies</h2>
-              <div className="flex flex-wrap gap-2.5">
+              <h2 className={`text-xs uppercase tracking-wider font-bold mb-4 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>Technologies</h2>
+              <div className="flex flex-wrap gap-2">
                 {project.skills.map((skill) => (
                   <span key={skill} className={`px-3 py-1.5 rounded-md text-xs font-semibold shadow-sm ${isDark ? 'bg-gray-800 text-gray-200 border border-gray-700' : 'bg-gray-100 text-gray-800 border border-gray-200'}`}>
                     {skill}
@@ -450,13 +459,13 @@ const ProjectDetailPage = ({ project }) => {
             initial="hidden"
             animate="visible"
             custom={6}
-            className={`mt-20 pt-8 border-t grid grid-cols-1 sm:grid-cols-2 gap-4 ${
+            className={`mt-14 pt-8 border-t grid grid-cols-1 sm:grid-cols-2 gap-4 ${
               isDark ? 'border-gray-800' : 'border-gray-200'
             }`}
           >
             {prevProject ? (
               <Link
-                href={`/projects/${prevProject.id}`}
+                href={`/projects/${prevProject.slug}`}
                 className={`group flex flex-col p-5 rounded-xl border transition-colors duration-200 ${
                   isDark
                     ? 'bg-gray-900/40 border-gray-800 hover:border-gray-700 hover:bg-gray-900/70'
@@ -479,7 +488,7 @@ const ProjectDetailPage = ({ project }) => {
 
             {nextProject && (
               <Link
-                href={`/projects/${nextProject.id}`}
+                href={`/projects/${nextProject.slug}`}
                 className={`group flex flex-col sm:items-end sm:text-right p-5 rounded-xl border transition-colors duration-200 ${
                   isDark
                     ? 'bg-gray-900/40 border-gray-800 hover:border-gray-700 hover:bg-gray-900/70'

@@ -1,6 +1,7 @@
 export const projectsData = [
   {
     id: 20,
+    slug: "digiteracy",
     name: "Digiteracy",
     shortDescription: "Digital literacy community app on Android with instructor-led lessons, polls, leaderboards, push notifications, and a Django REST backend.",
     fullDescription:
@@ -33,6 +34,7 @@ export const projectsData = [
   },
   {
     id: 1,
+    slug: "pulsecampus",
     name: "PulseCampus",
     shortDescription: "Modern college management web app with role-based access, clubs, forums, and announcements.",
     fullDescription:
@@ -59,6 +61,7 @@ export const projectsData = [
   },
   {
     id: 2,
+    slug: "asir-tasks-web",
     name: "Asir Tasks (Web)",
     shortDescription: "Cross-platform task web app with Android sync, grouped due-date sections, in-browser reminders, and Light/Dark themes.",
     fullDescription:
@@ -89,6 +92,7 @@ export const projectsData = [
   },
   {
     id: 16,
+    slug: "asir-tasks-android",
     name: "Asir Tasks (Android)",
     shortDescription: "Offline-first Android task app with Room + WorkManager sync, grouped due-date sections, actionable reminders and Light/Dark (OLED) themes.",
     fullDescription:
@@ -123,6 +127,7 @@ export const projectsData = [
   },
   {
     id: 3,
+    slug: "chotto-url",
     name: "Chotto URL",
     shortDescription: "Full-stack URL shortener with real-time click analytics, Swagger API docs, and Cloud Run deployment.",
     fullDescription:
@@ -148,6 +153,7 @@ export const projectsData = [
   },
   {
     id: 17,
+    slug: "coc-upgrade-tracker",
     name: "COC Upgrade Tracker (Android)",
     shortDescription: "Offline Clash of Clans upgrade tracker with multi-account JSON sync, stacked boost math, exact alarms and a live home widget.",
     fullDescription:
@@ -178,6 +184,7 @@ export const projectsData = [
   },
   {
     id: 18,
+    slug: "family-shopping-list",
     name: "Family Shopping List",
     shortDescription: "Collaborative multi-family shopping list with signed email invites, SSO auth, and Taka cost tracking.",
     fullDescription:
@@ -208,6 +215,7 @@ export const projectsData = [
   },
   {
     id: 19,
+    slug: "asir-tracker",
     name: "Asir Tracker",
     shortDescription: "Daily habit and metric range tracker with historical goal preservation, SSO auth, and Docker deployment.",
     fullDescription:
@@ -235,6 +243,7 @@ export const projectsData = [
   },
   {
     id: 8,
+    slug: "periodic-table",
     name: "Periodic Table (Android)",
     shortDescription: "Bilingual (English/Bangla) Android chemistry reference for all 118 elements built with Jetpack Compose.",
     fullDescription:
@@ -257,6 +266,7 @@ export const projectsData = [
   },
   {
     id: 4,
+    slug: "copypasta",
     name: "CopyPasta",
     shortDescription: "Frictionless cross-device text and file transfer web app powered by Django, Amazon S3, and CloudFront.",
     fullDescription:
@@ -282,6 +292,7 @@ export const projectsData = [
   },
   {
     id: 9,
+    slug: "send-wish",
     name: "Send Wish",
     shortDescription: "Anonymous email greeting web app supporting file attachments, containerized on Google Cloud Run.",
     fullDescription:
@@ -303,6 +314,7 @@ export const projectsData = [
   },
   {
     id: 10,
+    slug: "tasbiha",
     name: "Tasbiha (Android)",
     shortDescription: "Offline zero-permission digital dhikr counter with custom targets, daily history, 7 languages with RTL, and left/right-hand layouts.",
     fullDescription:
@@ -333,6 +345,7 @@ export const projectsData = [
   },
   {
     id: 7,
+    slug: "qr-code",
     name: "QR Code",
     shortDescription: "Customizable high-DPI QR code generator with custom colors, deployed via Docker on Google Cloud Run.",
     fullDescription:
@@ -353,6 +366,7 @@ export const projectsData = [
   },
   {
     id: 11,
+    slug: "tic-tac-toe",
     name: "Tic Tac Toe",
     shortDescription: "Interactive Tic Tac Toe game with single-player AI heuristics, move undo, and persistent score tracking.",
     fullDescription:
@@ -371,6 +385,7 @@ export const projectsData = [
   },
   {
     id: 14,
+    slug: "calculator",
     name: "Calculator",
     shortDescription: "Responsive web calculator supporting arithmetic, exponents, modulo, percentages, and Ans recall.",
     fullDescription:
@@ -388,6 +403,12 @@ export const projectsData = [
     category: "Mini Projects"
   }
 ];
+
+export const getProjectBySlug = (slug) =>
+  projectsData.find((p) => p.slug === slug);
+
+export const getProjectById = (id) =>
+  projectsData.find((p) => p.id.toString() === String(id));
 
 export const getProjectsBySkill = (skill) => {
   return projectsData.filter(project =>

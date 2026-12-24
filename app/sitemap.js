@@ -46,7 +46,7 @@ export default function sitemap() {
   ];
 
   const projectRoutes = projectsData.map((project) => ({
-    url: `${baseUrl}/projects/${project.id}`,
+    url: `${baseUrl}/projects/${project.slug}`,
     lastModified,
     changeFrequency: 'monthly',
     priority: 0.8,

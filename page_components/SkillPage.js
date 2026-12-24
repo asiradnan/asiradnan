@@ -131,7 +131,7 @@ const SkillDetailModal = ({ selectedSkill, isDark, onClose }) => {
               {selectedSkill.projects.map((project) => (
                 <Link
                   key={project.id}
-                  href={`/projects/${project.id}`}
+                  href={`/projects/${project.slug}`}
                   onClick={onClose}
                   className={`group block p-4 rounded-lg border transition-all duration-300 ${
                     isDark

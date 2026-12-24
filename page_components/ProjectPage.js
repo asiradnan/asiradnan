@@ -176,7 +176,7 @@ const ProjectsPage = () => {
               >
                 {/* 1. Edge-to-Edge Thumbnail */}
                 <Link
-                  href={`/projects/${project.id}`}
+                  href={`/projects/${project.slug}`}
                   className={`relative aspect-video w-full overflow-hidden border-b block ${
                     isDark ? 'bg-gray-950 border-gray-800/80' : 'bg-gray-50 border-gray-100'
                   }`}
@@ -223,7 +223,7 @@ const ProjectsPage = () => {
 
                   {/* 3. Project Name */}
                   <Link
-                    href={`/projects/${project.id}`}
+                    href={`/projects/${project.slug}`}
                     className={`text-xl font-bold leading-snug mb-2.5 transition-colors block ${
                       isDark ? 'text-white hover:text-gray-300' : 'text-gray-900 hover:text-gray-600'
                     }`}
@@ -297,7 +297,7 @@ const ProjectsPage = () => {
                     </div>
 
                     <Link
-                      href={`/projects/${project.id}`}
+                      href={`/projects/${project.slug}`}
                       className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors ${
                         isDark
                           ? 'text-white hover:text-gray-300'
