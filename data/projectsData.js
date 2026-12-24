@@ -158,16 +158,18 @@ export const projectsData = [
     shortDescription: "Offline Clash of Clans upgrade tracker with multi-account JSON sync, stacked boost math, exact alarms and a live home widget.",
     fullDescription:
       `
-      - Built an offline Android app in Kotlin and Jetpack Compose that reads Clash of Clans Data Export JSON with no internet permission or backend
-      - Wrote a custom JSON parser (no Gson/Moshi) and TH1–TH19 data catalog covering builders, labs, pets, Helper Hut, Builder Base, and Goblin helpers
-      - Calculates real finish times for stacked boosts (Builder Potion + Builder Bite, Research Potion + Study Soup, Clock Tower) and matches pasted villages by #TAG
-      - Added Daylight and Dark themes with custom Canvas progress bars, drag-to-reorder accounts, looping village pager, and a centered tablet layout
-      - Schedules exact AlarmManager alerts (restored after reboot) plus a home screen widget with live Chronometer timers, free-slot counts, and boost status
+      - **Tag-matched clipboard sync:** Paste a village export JSON (or switch back to the app to auto-detect it). Villages match by \`#TAG\`, so pasting never overwrites another account.
+      - **Boost-adjusted finish times:** Computes real completion times for overlapping boosts: Builder Potion (10x) + Builder Bite (2x) = 11x, Research Potion (24x) + Study Soup (4x) = 27x, and Clock Tower (10x).
+      - **Full village tracking:** Covers Home Village builders (including B.O.B and Goblin Builder), Crafted Defenses, TH18 Guardians, Laboratory (with maxed-lab detection and Goblin Researcher), Pet House, Helper Hut cooldowns, Builder Base, and Star Lab.
+      - **Multi-account UI:** Shows exact 12h/24h finish times with compact \`Tomorrow\` / \`Dec 15\` labels, drag-to-reorder village list, looping village pager, undo on delete, and Daylight / Dark themes.
+      - **Exact alerts & section toggles:** Schedules exact \`AlarmManager\` notifications when upgrades finish (restored after reboots and updates), with Settings toggles to turn idle tracking or alerts on/off per department.
+      - **Live home screen widget:** Shows exact finish times, a live idle \`Chronometer\`, free-slot counts, and active boost status right on your home screen.
     `,
     skills: ["Android", "Kotlin", "Jetpack Compose", "MVVM", "CI/CD", "Git"],
     githubLink: "https://github.com/asiradnan/coc-upgrade-tracker",
-    liveLink: "https://coc-upgrade-tracker.asiradnan.com",
+    liveLink: "https://cocupgradetracker.asiradnan.com",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.cocupgradetracker",
+    videoUrl: "https://youtu.be/4Jv5O1fvA-k",
     image: "/projects/coc_upgrade_tracker_promo.webp",
     images: [
       "/projects/coc_upgrade_tracker_promo.webp",
@@ -179,8 +181,8 @@ export const projectsData = [
     status: "Completed",
     duration: "2 months",
     category: "Android",
-    motivation: "Wanted a fast, offline way to check when builders and labs finish across multiple accounts without logging into the game every time.",
-    result: "Published on Google Play Store and now I don't have to log into the game every time I just want to check on my builders or labs."
+    motivation: "I played across multiple Clash of Clans accounts and got tired of sitting through the game's loading screen and switching accounts just to check when my builders and labs would finish.",
+    result: "Published on the Google Play Store. Now I just glance at the home screen widget or open the app offline to check every account in seconds."
   },
   {
     id: 18,

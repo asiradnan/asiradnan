@@ -27,16 +27,29 @@ const fadeUp = {
   })
 };
 
-const renderInlineBold = (text, isDark) =>
-  text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
-    part.startsWith('**') && part.endsWith('**') ? (
-      <strong key={idx} className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      part
-    )
-  );
+const renderInlineFormatting = (text, isDark) =>
+  text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className={`font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={idx}
+          className={`px-1.5 py-0.5 rounded text-[0.9em] ${
+            isDark ? 'bg-gray-800 text-gray-200' : 'bg-gray-100 text-gray-800'
+          }`}
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
 
 const renderDescription = (text, isDark) => {
   const trimmed = text.trim();
@@ -52,7 +65,7 @@ const renderDescription = (text, isDark) => {
           return (
             <li key={i} className="flex items-start gap-3">
               <span className={`mt-2 h-1.5 w-1.5 rounded-full flex-shrink-0 ${isDark ? 'bg-blue-400' : 'bg-blue-500'}`} />
-              <span>{renderInlineBold(content, isDark)}</span>
+              <span className="min-w-0 break-words">{renderInlineFormatting(content, isDark)}</span>
             </li>
           );
         })}
@@ -148,20 +161,20 @@ const ProjectDetailPage = ({ project }) => {
       ? projectsData[currentIndex + 1]
       : null;
 
-  const primaryBtnClass = `flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors duration-200 ${
+  const primaryBtnClass = `inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2.5 lg:px-3 xl:px-3.5 rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors duration-200 ${
     isDark
       ? 'bg-white hover:bg-gray-200 text-black'
       : 'bg-gray-900 hover:bg-gray-800 text-white'
   }`;
 
-  const secondaryBtnClass = `flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm border transition-colors duration-200 ${
+  const secondaryBtnClass = `inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2.5 lg:px-3 xl:px-3.5 rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap border transition-colors duration-200 ${
     isDark
       ? 'border-gray-700 bg-gray-900/60 hover:bg-gray-800 hover:border-gray-600 text-gray-200'
       : 'border-gray-300 bg-white hover:bg-gray-100 text-gray-800'
   }`;
 
   return (
-    <div className={`min-h-screen pt-20 pb-16 px-4 sm:px-6 lg:px-8 bg-transparent ${isDark ? 'text-white' : 'text-gray-900'}`}>
+    <div className={`min-h-screen overflow-x-clip pt-20 pb-16 px-4 sm:px-6 lg:px-8 bg-transparent ${isDark ? 'text-white' : 'text-gray-900'}`}>
       <div className="max-w-6xl mx-auto">
 
         {/* Navigation */}
@@ -176,17 +189,17 @@ const ProjectDetailPage = ({ project }) => {
         </motion.div>
 
         {/* Hero: Side-by-side Header + Media Gallery on desktop */}
-        <div className={`grid gap-8 lg:gap-10 items-center mb-10 lg:mb-12 ${currentImage ? 'lg:grid-cols-12' : ''}`}>
+        <div className={`grid grid-cols-1 gap-8 lg:gap-10 items-center mb-10 lg:mb-12 ${currentImage ? 'lg:grid-cols-12' : ''}`}>
           {/* Header (Left Col) */}
           <motion.div
-            className={`flex flex-col gap-5 ${currentImage ? 'lg:col-span-5' : ''} ${hasMultipleImages ? 'lg:-mt-6' : ''}`}
+            className={`min-w-0 flex flex-col gap-5 ${currentImage ? 'lg:col-span-5' : ''} ${hasMultipleImages ? 'lg:-mt-6' : ''}`}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             custom={1}
           >
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold mb-3 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl xl:text-4xl font-extrabold mb-3 tracking-tight">
                 {project.name}
               </h1>
               <p className={`text-base sm:text-lg leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -195,10 +208,10 @@ const ProjectDetailPage = ({ project }) => {
             </div>
 
             {/* Action Buttons: single primary CTA + secondary links */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 lg:gap-2 xl:gap-2.5">
               {project.playStoreLink && (
                 <a href={project.playStoreLink} target="_blank" rel="noopener noreferrer" className={primaryBtnClass}>
-                  <PlayStoreIcon className="w-[18px] h-[18px]" /> Play Store
+                  <PlayStoreIcon className="w-3.5 h-3.5 sm:w-[17px] sm:h-[17px] shrink-0" /> Play Store
                 </a>
               )}
               {project.liveLink && (
@@ -208,7 +221,7 @@ const ProjectDetailPage = ({ project }) => {
                   rel="noopener noreferrer"
                   className={project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
                 >
-                  <ExternalLink size={17} /> {project.playStoreLink ? 'Website' : 'Live Site'}
+                  <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" /> {project.playStoreLink ? 'Website' : 'Live Site'}
                 </a>
               )}
               {project.githubLink && (
@@ -218,7 +231,10 @@ const ProjectDetailPage = ({ project }) => {
                   rel="noopener noreferrer"
                   className={project.liveLink || project.playStoreLink ? secondaryBtnClass : primaryBtnClass}
                 >
-                  <Github size={17} /> Source Code
+                  <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span>
+                    <span className="hidden sm:inline">Source </span>Code
+                  </span>
                 </a>
               )}
             </div>
@@ -227,7 +243,7 @@ const ProjectDetailPage = ({ project }) => {
           {/* Main Image & Optional Screenshot Gallery (Right Col) */}
           {currentImage && (
             <motion.div
-              className="lg:col-span-7"
+              className="min-w-0 w-full lg:col-span-7"
               variants={fadeUp}
               initial="hidden"
               animate="visible"
@@ -331,7 +347,7 @@ const ProjectDetailPage = ({ project }) => {
               {hasMultipleImages && (
                 <div
                   ref={thumbContainerRef}
-                  className="mt-3 flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto py-1 px-0.5"
+                  className="mt-3 mx-auto w-fit max-w-full flex items-center justify-start gap-2.5 overflow-x-auto py-1 px-0.5"
                 >
                   {galleryImages.map((imgSrc, idx) => {
                     const isSelected = idx === activeImageIndex;
@@ -377,10 +393,10 @@ const ProjectDetailPage = ({ project }) => {
           )}
         </div>
 
-        <div className={`pt-10 border-t grid md:grid-cols-3 gap-10 lg:gap-12 ${isDark ? 'border-gray-800/80' : 'border-gray-200/80'}`}>
+        <div className={`pt-10 border-t grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 ${isDark ? 'border-gray-800/80' : 'border-gray-200/80'}`}>
 
           {/* Main Content (Left Col) */}
-          <div className="md:col-span-2 space-y-9">
+          <div className="min-w-0 md:col-span-2 space-y-9">
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={3}>
               <h2 className={`text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2.5 ${isDark ? 'text-white' : 'text-gray-900'}`}>
                 <Code2 size={22} className="text-blue-500" /> About the Project
@@ -412,7 +428,7 @@ const ProjectDetailPage = ({ project }) => {
           </div>
 
           {/* Sidebar (Right Col) */}
-          <div className="space-y-8">
+          <div className="min-w-0 space-y-8">
             {/* Overview Card */}
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={4}>
               <h2 className={`text-xs uppercase tracking-wider font-bold mb-4 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>Project Info</h2>
