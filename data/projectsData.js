@@ -97,18 +97,17 @@ export const projectsData = [
     shortDescription: "Offline-first Android task app with Room + WorkManager sync, grouped due-date sections, actionable reminders and Light/Dark (OLED) themes.",
     fullDescription:
       `
-      - **Offline-first sync:** Create, edit, and complete tasks offline in Room, then sync automatically in the foreground and background when connectivity returns.
-      - **Quick task capture:** One-tap Quick-Add bottom sheet with Today/Tomorrow shortcuts, inline search, swipe-to-complete gestures, and instant undo.
-      - **Grouped task sections:** Organizes items automatically into Overdue, Today, Tomorrow, Upcoming, No Date, and Completed.
-      - **Actionable reminders:** Exact-alarm notifications with inline **Mark Done** and **Snooze 15m** actions, deep links, and persistence across device reboots.
-      - **Light & OLED dark themes:** Crisp light theme and pure OLED dark mode with adaptive layouts for 7-inch and 10-inch tablets.
+      - **Offline-first sync:** Create, edit, and complete tasks offline, or sign in to sync automatically across Android and the web.
+      - **Quick capture & date sections:** Auto-groups tasks into Overdue, Today, Tomorrow, Upcoming, No Date, and Completed—with Quick-Add shortcuts, inline search, swipe-to-complete, and instant undo.
+      - **Actionable reminders:** Exact-alarm notifications with inline **Mark Done** and **Snooze 15m** actions, deep links, and automatic restore across device reboots.
+      - **Light & OLED dark themes:** Crisp light theme, pure OLED black dark mode, and adaptive layouts for phones and tablets with zero ads or tracking.
     `,
     skills: [
       "Android", "Kotlin", "Jetpack Compose", "Room Database",
       "WorkManager", "Retrofit", "Jetpack DataStore", "MVVM", "REST APIs", "Git"
     ],
     githubLink: "https://github.com/asiradnan/tasks-android/",
-    liveLink: "https://tasks.asiradnan.com",
+    liveLink: "https://tasks.asiradnan.com/app/",
     playStoreLink: "https://play.google.com/store/apps/details?id=com.asiradnan.asirtasks",
     videoUrl: "https://youtu.be/2zTL-RYFmWQ",
     image: "/projects/asirtasks_android_promo.webp",
